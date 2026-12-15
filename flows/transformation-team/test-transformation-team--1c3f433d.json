@@ -1,0 +1,3149 @@
+{
+  "flow": {
+    "flowData": {
+      "edges": [
+        {
+          "data": {
+            "isHumanInput": false,
+            "sourceColor": "#7EE787",
+            "targetColor": "#4DD0E1"
+          },
+          "id": "startAgentflow_0-startAgentflow_0-output-startAgentflow-agentAgentflow_0-agentAgentflow_0",
+          "source": "startAgentflow_0",
+          "sourceHandle": "startAgentflow_0-output-startAgentflow",
+          "target": "agentAgentflow_0",
+          "targetHandle": "agentAgentflow_0",
+          "type": "agentFlow"
+        }
+      ],
+      "nodes": [
+        {
+          "data": {
+            "baseClasses": [
+              "Start"
+            ],
+            "category": "Agent Flows",
+            "color": "#7EE787",
+            "description": "Starting point of the agentflow",
+            "filePath": "/Users/limber/Documents/09Holcim/Holcim AI Core/packages/server/node_modules/flowise-components/dist/nodes/agentflow/Start/Start.js",
+            "hideInput": true,
+            "id": "startAgentflow_0",
+            "inputAnchors": [],
+            "inputParams": [
+              {
+                "default": "chatInput",
+                "display": true,
+                "id": "startAgentflow_0-input-startInputType-options",
+                "label": "Input Type",
+                "name": "startInputType",
+                "options": [
+                  {
+                    "description": "Start the conversation with chat input",
+                    "label": "Chat Input",
+                    "name": "chatInput"
+                  },
+                  {
+                    "client": [
+                      "agentflowv2"
+                    ],
+                    "description": "Start the workflow with form inputs",
+                    "label": "Form Input",
+                    "name": "formInput"
+                  },
+                  {
+                    "client": [
+                      "agentflowv2"
+                    ],
+                    "description": "Trigger the workflow via an external webhook",
+                    "label": "Webhook Trigger",
+                    "name": "webhookTrigger"
+                  },
+                  {
+                    "client": [
+                      "agentflowv2"
+                    ],
+                    "description": "Start the workflow on a recurring schedule (cron)",
+                    "label": "Schedule Input",
+                    "name": "scheduleInput"
+                  }
+                ],
+                "type": "options"
+              },
+              {
+                "display": false,
+                "id": "startAgentflow_0-input-formTitle-string",
+                "label": "Form Title",
+                "name": "formTitle",
+                "placeholder": "Please Fill Out The Form",
+                "show": {
+                  "startInputType": "formInput"
+                },
+                "type": "string"
+              },
+              {
+                "display": false,
+                "id": "startAgentflow_0-input-formDescription-string",
+                "label": "Form Description",
+                "name": "formDescription",
+                "placeholder": "Complete all fields below to continue",
+                "show": {
+                  "startInputType": "formInput"
+                },
+                "type": "string"
+              },
+              {
+                "array": [
+                  {
+                    "default": "string",
+                    "label": "Type",
+                    "name": "type",
+                    "options": [
+                      {
+                        "label": "String",
+                        "name": "string"
+                      },
+                      {
+                        "label": "Number",
+                        "name": "number"
+                      },
+                      {
+                        "label": "Boolean",
+                        "name": "boolean"
+                      },
+                      {
+                        "label": "Options",
+                        "name": "options"
+                      }
+                    ],
+                    "type": "options"
+                  },
+                  {
+                    "label": "Label",
+                    "name": "label",
+                    "placeholder": "Label for the input",
+                    "type": "string"
+                  },
+                  {
+                    "description": "Variable name must be camel case. For example: firstName, lastName, etc.",
+                    "label": "Variable Name",
+                    "name": "name",
+                    "placeholder": "Variable name for the input (must be camel case)",
+                    "type": "string"
+                  },
+                  {
+                    "array": [
+                      {
+                        "label": "Option",
+                        "name": "option",
+                        "type": "string"
+                      }
+                    ],
+                    "label": "Add Options",
+                    "name": "addOptions",
+                    "show": {
+                      "formInputTypes[$index].type": "options"
+                    },
+                    "type": "array"
+                  }
+                ],
+                "description": "Specify the type of form input",
+                "display": false,
+                "id": "startAgentflow_0-input-formInputTypes-array",
+                "label": "Form Input Types",
+                "name": "formInputTypes",
+                "show": {
+                  "startInputType": "formInput"
+                },
+                "type": "array"
+              },
+              {
+                "default": "POST",
+                "display": false,
+                "id": "startAgentflow_0-input-webhookMethod-options",
+                "label": "HTTP Method",
+                "name": "webhookMethod",
+                "options": [
+                  {
+                    "label": "GET",
+                    "name": "GET"
+                  },
+                  {
+                    "label": "POST",
+                    "name": "POST"
+                  },
+                  {
+                    "label": "PUT",
+                    "name": "PUT"
+                  },
+                  {
+                    "label": "PATCH",
+                    "name": "PATCH"
+                  },
+                  {
+                    "label": "DELETE",
+                    "name": "DELETE"
+                  }
+                ],
+                "show": {
+                  "startInputType": "webhookTrigger"
+                },
+                "type": "options"
+              },
+              {
+                "default": "application/json",
+                "description": "Expected Content-Type of incoming requests. For application/x-www-form-urlencoded, if the entire payload is a JSON string in a \"payload\" field (e.g. GitHub webhooks), it is automatically parsed — use $webhook.body.* as normal.",
+                "display": false,
+                "id": "startAgentflow_0-input-webhookContentType-options",
+                "label": "Content Type",
+                "name": "webhookContentType",
+                "optional": true,
+                "options": [
+                  {
+                    "label": "application/json",
+                    "name": "application/json"
+                  },
+                  {
+                    "label": "application/x-www-form-urlencoded",
+                    "name": "application/x-www-form-urlencoded"
+                  }
+                ],
+                "show": {
+                  "startInputType": "webhookTrigger"
+                },
+                "type": "options"
+              },
+              {
+                "description": "Send a request to this URL to trigger the workflow",
+                "display": false,
+                "id": "startAgentflow_0-input-webhookURL-string",
+                "label": "Webhook URL",
+                "name": "webhookURL",
+                "optional": true,
+                "show": {
+                  "startInputType": "webhookTrigger"
+                },
+                "type": "string"
+              },
+              {
+                "default": "text",
+                "description": "What this Start node passes as input to the rest of the flow when a webhook fires.",
+                "display": false,
+                "id": "startAgentflow_0-input-webhookInputMode-options",
+                "label": "Input Mode",
+                "name": "webhookInputMode",
+                "options": [
+                  {
+                    "description": "Pass a fixed string. Reference webhook fields with $webhook.body.* / $webhook.headers.* / $webhook.query.*",
+                    "label": "Custom Text",
+                    "name": "text"
+                  },
+                  {
+                    "description": "Pass nothing. Use $webhook.* references inside downstream node configs to access the payload.",
+                    "label": "No Input",
+                    "name": "none"
+                  },
+                  {
+                    "description": "Pass the full JSON-serialized webhook payload (body, headers, query). Useful for debugging; bloats LLM context.",
+                    "label": "Full Webhook Payload",
+                    "name": "payload"
+                  }
+                ],
+                "show": {
+                  "startInputType": "webhookTrigger"
+                },
+                "type": "options"
+              },
+              {
+                "acceptVariable": true,
+                "description": "Text passed to downstream nodes as the user input. Use {{ $webhook.body.* }}, {{ $webhook.headers.* }}, or {{ $webhook.query.* }} to interpolate fields from the incoming request.",
+                "display": false,
+                "id": "startAgentflow_0-input-webhookDefaultInput-string",
+                "label": "Custom Text",
+                "name": "webhookDefaultInput",
+                "optional": true,
+                "placeholder": "Answer user question: {{ $webhook.body.question }}",
+                "rows": 3,
+                "show": {
+                  "startInputType": "webhookTrigger",
+                  "webhookInputMode": "text"
+                },
+                "type": "string"
+              },
+              {
+                "default": false,
+                "description": "Reject incoming requests that do not include a valid signature. Turn this on if your sender (GitHub, Stripe, Slack, GitLab, etc.) signs each request with a shared secret, then generate a secret below and copy it to the sender. Leave off for testing or trusted networks.",
+                "display": false,
+                "id": "startAgentflow_0-input-webhookEnableAuth-boolean",
+                "label": "Verify request signature",
+                "name": "webhookEnableAuth",
+                "optional": true,
+                "show": {
+                  "startInputType": "webhookTrigger"
+                },
+                "type": "boolean"
+              },
+              {
+                "description": "Click Generate Secret to create a random shared secret, then copy it into your sender so it can sign each request. Use Signature Header and Signature Type below to match how your sender delivers the signature.",
+                "display": false,
+                "id": "startAgentflow_0-input-webhookSecret-string",
+                "label": "Webhook Secret",
+                "name": "webhookSecret",
+                "optional": true,
+                "show": {
+                  "startInputType": "webhookTrigger",
+                  "webhookEnableAuth": true
+                },
+                "type": "string"
+              },
+              {
+                "description": "The request header that carries the signature. e.g. x-hub-signature-256 for GitHub, stripe-signature for Stripe, x-gitlab-token for GitLab.",
+                "display": false,
+                "id": "startAgentflow_0-input-webhookSignatureHeader-string",
+                "label": "Signature Header",
+                "name": "webhookSignatureHeader",
+                "optional": true,
+                "placeholder": "x-webhook-signature",
+                "show": {
+                  "startInputType": "webhookTrigger",
+                  "webhookEnableAuth": true
+                },
+                "type": "string"
+              },
+              {
+                "default": "hmac-sha256",
+                "description": "How to verify the signature. HMAC-SHA256 for GitHub, Stripe, Slack (supports sha256=<hex> prefix automatically). Plain Token for GitLab-style plain secret comparison.",
+                "display": false,
+                "id": "startAgentflow_0-input-webhookSignatureType-options",
+                "label": "Signature Type",
+                "name": "webhookSignatureType",
+                "optional": true,
+                "options": [
+                  {
+                    "label": "HMAC-SHA256",
+                    "name": "hmac-sha256"
+                  },
+                  {
+                    "label": "Plain Token",
+                    "name": "plain-token"
+                  }
+                ],
+                "show": {
+                  "startInputType": "webhookTrigger",
+                  "webhookEnableAuth": true
+                },
+                "type": "options"
+              },
+              {
+                "default": "sync",
+                "description": "How Flowise replies to the incoming webhook request.",
+                "display": false,
+                "id": "startAgentflow_0-input-webhookResponseMode-options",
+                "label": "Response Mode",
+                "name": "webhookResponseMode",
+                "options": [
+                  {
+                    "description": "Wait for the flow to finish and return the full result as JSON. Simple but blocks the caller; can time out for senders with short HTTP windows.",
+                    "label": "Synchronous",
+                    "name": "sync"
+                  },
+                  {
+                    "description": "Return 202 Accepted immediately and run the flow in the background. Set a Callback URL below to have the result POSTed there when the flow finishes; leave it blank for fire-and-forget. Best for senders with short HTTP timeouts.",
+                    "label": "Asynchronous (callback)",
+                    "name": "async"
+                  },
+                  {
+                    "description": "Return a Server-Sent Events stream so the caller sees tokens and agent steps as they happen. Best for custom callers (browsers using fetch+ReadableStream, internal services). NOT compatible with senders that expect a single quick response.",
+                    "label": "Streaming (SSE)",
+                    "name": "stream"
+                  }
+                ],
+                "show": {
+                  "startInputType": "webhookTrigger"
+                },
+                "type": "options"
+              },
+              {
+                "description": "Optional. Flowise will POST the flow result to this URL when the flow finishes. Leave blank for fire-and-forget — the flow still runs in the background, but no callback is delivered.",
+                "display": false,
+                "id": "startAgentflow_0-input-callbackUrl-string",
+                "label": "Callback URL",
+                "name": "callbackUrl",
+                "optional": true,
+                "placeholder": "https://example.com/flowise-callback",
+                "show": {
+                  "startInputType": "webhookTrigger",
+                  "webhookResponseMode": "async"
+                },
+                "type": "string"
+              },
+              {
+                "description": "Optional. If set, outgoing callback POSTs are signed with HMAC-SHA256 and delivered as X-Flowise-Signature: sha256=<hex> so your callback endpoint can verify the request came from Flowise.",
+                "display": false,
+                "id": "startAgentflow_0-input-callbackSecret-string",
+                "label": "Callback Secret",
+                "name": "callbackSecret",
+                "optional": true,
+                "show": {
+                  "startInputType": "webhookTrigger",
+                  "webhookResponseMode": "async"
+                },
+                "type": "string"
+              },
+              {
+                "default": false,
+                "description": "Reject requests that are missing required headers, body fields, or query parameters declared below. Turn this on to enforce a request contract and catch bad requests early. Leave off to accept any payload and let the flow handle validation itself.",
+                "display": false,
+                "id": "startAgentflow_0-input-webhookEnableValidation-boolean",
+                "label": "Validate request shape",
+                "name": "webhookEnableValidation",
+                "optional": true,
+                "show": {
+                  "startInputType": "webhookTrigger"
+                },
+                "type": "boolean"
+              },
+              {
+                "array": [
+                  {
+                    "label": "Variable Name",
+                    "name": "name",
+                    "placeholder": "e.g. page",
+                    "type": "string"
+                  },
+                  {
+                    "label": "Required",
+                    "name": "required",
+                    "type": "boolean"
+                  }
+                ],
+                "description": "Declare expected query parameters. Leave empty to accept any.",
+                "display": false,
+                "id": "startAgentflow_0-input-webhookQueryParams-array",
+                "label": "Expected Query Parameters",
+                "name": "webhookQueryParams",
+                "optional": true,
+                "show": {
+                  "startInputType": "webhookTrigger",
+                  "webhookEnableValidation": true
+                },
+                "type": "array"
+              },
+              {
+                "array": [
+                  {
+                    "label": "Variable Name",
+                    "name": "name",
+                    "placeholder": "e.g. userId",
+                    "type": "string"
+                  },
+                  {
+                    "default": "string",
+                    "label": "Type",
+                    "name": "type",
+                    "options": [
+                      {
+                        "label": "String",
+                        "name": "string"
+                      },
+                      {
+                        "label": "Number",
+                        "name": "number"
+                      },
+                      {
+                        "label": "Boolean",
+                        "name": "boolean"
+                      },
+                      {
+                        "hide": {
+                          "webhookContentType": "application/x-www-form-urlencoded"
+                        },
+                        "label": "Object",
+                        "name": "object"
+                      },
+                      {
+                        "hide": {
+                          "webhookContentType": "application/x-www-form-urlencoded"
+                        },
+                        "label": "Array[String]",
+                        "name": "array[string]"
+                      },
+                      {
+                        "hide": {
+                          "webhookContentType": "application/x-www-form-urlencoded"
+                        },
+                        "label": "Array[Number]",
+                        "name": "array[number]"
+                      },
+                      {
+                        "hide": {
+                          "webhookContentType": "application/x-www-form-urlencoded"
+                        },
+                        "label": "Array[Boolean]",
+                        "name": "array[boolean]"
+                      },
+                      {
+                        "hide": {
+                          "webhookContentType": "application/x-www-form-urlencoded"
+                        },
+                        "label": "Array[Object]",
+                        "name": "array[object]"
+                      }
+                    ],
+                    "type": "options"
+                  },
+                  {
+                    "label": "Required",
+                    "name": "required",
+                    "type": "boolean"
+                  }
+                ],
+                "description": "Define expected parameters in the webhook request body. Leave empty to accept any JSON body.",
+                "display": false,
+                "id": "startAgentflow_0-input-webhookBodyParams-array",
+                "label": "Expected Body Parameters",
+                "name": "webhookBodyParams",
+                "optional": true,
+                "show": {
+                  "startInputType": "webhookTrigger",
+                  "webhookEnableValidation": true
+                },
+                "type": "array"
+              },
+              {
+                "array": [
+                  {
+                    "label": "Header Name",
+                    "name": "name",
+                    "placeholder": "e.g. x-github-event",
+                    "type": "string"
+                  },
+                  {
+                    "label": "Required",
+                    "name": "required",
+                    "type": "boolean"
+                  }
+                ],
+                "description": "Declare expected request headers. Leave empty to accept any.",
+                "display": false,
+                "id": "startAgentflow_0-input-webhookHeaderParams-array",
+                "label": "Expected Headers",
+                "name": "webhookHeaderParams",
+                "optional": true,
+                "show": {
+                  "startInputType": "webhookTrigger",
+                  "webhookEnableValidation": true
+                },
+                "type": "array"
+              },
+              {
+                "default": "visualPicker",
+                "display": false,
+                "id": "startAgentflow_0-input-scheduleType-options",
+                "label": "Schedule Type",
+                "name": "scheduleType",
+                "options": [
+                  {
+                    "description": "Use a visual picker to select schedule options",
+                    "label": "Visual Picker",
+                    "name": "visualPicker"
+                  },
+                  {
+                    "description": "Use a cron expression to define the schedule",
+                    "label": "Cron Expression",
+                    "name": "cronExpression"
+                  }
+                ],
+                "show": {
+                  "startInputType": "scheduleInput"
+                },
+                "type": "options"
+              },
+              {
+                "description": "Standard 5-field cron expression (minute hour day month weekday). Example: \"0 9 * * 1-5\" runs at 09:00 every weekday.",
+                "display": false,
+                "id": "startAgentflow_0-input-scheduleCronExpression-string",
+                "label": "Cron Expression",
+                "name": "scheduleCronExpression",
+                "placeholder": "0 9 * * 1-5",
+                "show": {
+                  "scheduleType": "cronExpression",
+                  "startInputType": "scheduleInput"
+                },
+                "type": "string"
+              },
+              {
+                "display": false,
+                "id": "startAgentflow_0-input-scheduleFrequency-options",
+                "label": "Frequency",
+                "name": "scheduleFrequency",
+                "options": [
+                  {
+                    "description": "Run every hour at the specified time",
+                    "label": "Hourly",
+                    "name": "hourly"
+                  },
+                  {
+                    "description": "Run every day at the specified time",
+                    "label": "Daily",
+                    "name": "daily"
+                  },
+                  {
+                    "description": "Run every week on the specified day and time",
+                    "label": "Weekly",
+                    "name": "weekly"
+                  },
+                  {
+                    "description": "Run every month on the specified date and time",
+                    "label": "Monthly",
+                    "name": "monthly"
+                  }
+                ],
+                "show": {
+                  "scheduleType": "visualPicker",
+                  "startInputType": "scheduleInput"
+                },
+                "type": "options"
+              },
+              {
+                "description": "Minute of the hour when the schedule should run (0-59). For example, \"30\" means the schedule will run at the 30th minute of the hour.",
+                "display": false,
+                "id": "startAgentflow_0-input-scheduleOnMinute-number",
+                "label": "On Minute",
+                "name": "scheduleOnMinute",
+                "placeholder": "30",
+                "show": {
+                  "scheduleFrequency": "hourly",
+                  "scheduleType": "visualPicker",
+                  "startInputType": "scheduleInput"
+                },
+                "type": "number"
+              },
+              {
+                "display": false,
+                "id": "startAgentflow_0-input-scheduleOnTime-timePicker",
+                "label": "On Time",
+                "name": "scheduleOnTime",
+                "show": {
+                  "scheduleFrequency": [
+                    "daily",
+                    "weekly",
+                    "monthly"
+                  ],
+                  "scheduleType": "visualPicker",
+                  "startInputType": "scheduleInput"
+                },
+                "type": "timePicker"
+              },
+              {
+                "display": false,
+                "id": "startAgentflow_0-input-scheduleOnDayOfWeek-weekDaysPicker",
+                "label": "On Day of Week",
+                "name": "scheduleOnDayOfWeek",
+                "show": {
+                  "scheduleFrequency": "weekly",
+                  "scheduleType": "visualPicker",
+                  "startInputType": "scheduleInput"
+                },
+                "type": "weekDaysPicker"
+              },
+              {
+                "display": false,
+                "id": "startAgentflow_0-input-scheduleOnDayOfMonth-monthDaysPicker",
+                "label": "On Day of Month",
+                "name": "scheduleOnDayOfMonth",
+                "show": {
+                  "scheduleFrequency": "monthly",
+                  "scheduleType": "visualPicker",
+                  "startInputType": "scheduleInput"
+                },
+                "type": "monthDaysPicker"
+              },
+              {
+                "description": "Optional date after which the schedule will stop firing.",
+                "display": false,
+                "id": "startAgentflow_0-input-scheduleEndDate-datePicker",
+                "label": "End Date",
+                "name": "scheduleEndDate",
+                "optional": true,
+                "show": {
+                  "startInputType": "scheduleInput"
+                },
+                "type": "datePicker"
+              },
+              {
+                "default": "UTC",
+                "description": "IANA timezone. Defaults to UTC.",
+                "display": false,
+                "id": "startAgentflow_0-input-scheduleTimezone-options",
+                "label": "Timezone",
+                "name": "scheduleTimezone",
+                "optional": true,
+                "options": [
+                  {
+                    "label": "UTC",
+                    "name": "UTC"
+                  },
+                  {
+                    "label": "Africa/Abidjan",
+                    "name": "Africa/Abidjan"
+                  },
+                  {
+                    "label": "Africa/Accra",
+                    "name": "Africa/Accra"
+                  },
+                  {
+                    "label": "Africa/Addis_Ababa",
+                    "name": "Africa/Addis_Ababa"
+                  },
+                  {
+                    "label": "Africa/Algiers",
+                    "name": "Africa/Algiers"
+                  },
+                  {
+                    "label": "Africa/Asmera",
+                    "name": "Africa/Asmera"
+                  },
+                  {
+                    "label": "Africa/Bamako",
+                    "name": "Africa/Bamako"
+                  },
+                  {
+                    "label": "Africa/Bangui",
+                    "name": "Africa/Bangui"
+                  },
+                  {
+                    "label": "Africa/Banjul",
+                    "name": "Africa/Banjul"
+                  },
+                  {
+                    "label": "Africa/Bissau",
+                    "name": "Africa/Bissau"
+                  },
+                  {
+                    "label": "Africa/Blantyre",
+                    "name": "Africa/Blantyre"
+                  },
+                  {
+                    "label": "Africa/Brazzaville",
+                    "name": "Africa/Brazzaville"
+                  },
+                  {
+                    "label": "Africa/Bujumbura",
+                    "name": "Africa/Bujumbura"
+                  },
+                  {
+                    "label": "Africa/Cairo",
+                    "name": "Africa/Cairo"
+                  },
+                  {
+                    "label": "Africa/Casablanca",
+                    "name": "Africa/Casablanca"
+                  },
+                  {
+                    "label": "Africa/Ceuta",
+                    "name": "Africa/Ceuta"
+                  },
+                  {
+                    "label": "Africa/Conakry",
+                    "name": "Africa/Conakry"
+                  },
+                  {
+                    "label": "Africa/Dakar",
+                    "name": "Africa/Dakar"
+                  },
+                  {
+                    "label": "Africa/Dar_es_Salaam",
+                    "name": "Africa/Dar_es_Salaam"
+                  },
+                  {
+                    "label": "Africa/Djibouti",
+                    "name": "Africa/Djibouti"
+                  },
+                  {
+                    "label": "Africa/Douala",
+                    "name": "Africa/Douala"
+                  },
+                  {
+                    "label": "Africa/El_Aaiun",
+                    "name": "Africa/El_Aaiun"
+                  },
+                  {
+                    "label": "Africa/Freetown",
+                    "name": "Africa/Freetown"
+                  },
+                  {
+                    "label": "Africa/Gaborone",
+                    "name": "Africa/Gaborone"
+                  },
+                  {
+                    "label": "Africa/Harare",
+                    "name": "Africa/Harare"
+                  },
+                  {
+                    "label": "Africa/Johannesburg",
+                    "name": "Africa/Johannesburg"
+                  },
+                  {
+                    "label": "Africa/Juba",
+                    "name": "Africa/Juba"
+                  },
+                  {
+                    "label": "Africa/Kampala",
+                    "name": "Africa/Kampala"
+                  },
+                  {
+                    "label": "Africa/Khartoum",
+                    "name": "Africa/Khartoum"
+                  },
+                  {
+                    "label": "Africa/Kigali",
+                    "name": "Africa/Kigali"
+                  },
+                  {
+                    "label": "Africa/Kinshasa",
+                    "name": "Africa/Kinshasa"
+                  },
+                  {
+                    "label": "Africa/Lagos",
+                    "name": "Africa/Lagos"
+                  },
+                  {
+                    "label": "Africa/Libreville",
+                    "name": "Africa/Libreville"
+                  },
+                  {
+                    "label": "Africa/Lome",
+                    "name": "Africa/Lome"
+                  },
+                  {
+                    "label": "Africa/Luanda",
+                    "name": "Africa/Luanda"
+                  },
+                  {
+                    "label": "Africa/Lubumbashi",
+                    "name": "Africa/Lubumbashi"
+                  },
+                  {
+                    "label": "Africa/Lusaka",
+                    "name": "Africa/Lusaka"
+                  },
+                  {
+                    "label": "Africa/Malabo",
+                    "name": "Africa/Malabo"
+                  },
+                  {
+                    "label": "Africa/Maputo",
+                    "name": "Africa/Maputo"
+                  },
+                  {
+                    "label": "Africa/Maseru",
+                    "name": "Africa/Maseru"
+                  },
+                  {
+                    "label": "Africa/Mbabane",
+                    "name": "Africa/Mbabane"
+                  },
+                  {
+                    "label": "Africa/Mogadishu",
+                    "name": "Africa/Mogadishu"
+                  },
+                  {
+                    "label": "Africa/Monrovia",
+                    "name": "Africa/Monrovia"
+                  },
+                  {
+                    "label": "Africa/Nairobi",
+                    "name": "Africa/Nairobi"
+                  },
+                  {
+                    "label": "Africa/Ndjamena",
+                    "name": "Africa/Ndjamena"
+                  },
+                  {
+                    "label": "Africa/Niamey",
+                    "name": "Africa/Niamey"
+                  },
+                  {
+                    "label": "Africa/Nouakchott",
+                    "name": "Africa/Nouakchott"
+                  },
+                  {
+                    "label": "Africa/Ouagadougou",
+                    "name": "Africa/Ouagadougou"
+                  },
+                  {
+                    "label": "Africa/Porto-Novo",
+                    "name": "Africa/Porto-Novo"
+                  },
+                  {
+                    "label": "Africa/Sao_Tome",
+                    "name": "Africa/Sao_Tome"
+                  },
+                  {
+                    "label": "Africa/Tripoli",
+                    "name": "Africa/Tripoli"
+                  },
+                  {
+                    "label": "Africa/Tunis",
+                    "name": "Africa/Tunis"
+                  },
+                  {
+                    "label": "Africa/Windhoek",
+                    "name": "Africa/Windhoek"
+                  },
+                  {
+                    "label": "America/Adak",
+                    "name": "America/Adak"
+                  },
+                  {
+                    "label": "America/Anchorage",
+                    "name": "America/Anchorage"
+                  },
+                  {
+                    "label": "America/Anguilla",
+                    "name": "America/Anguilla"
+                  },
+                  {
+                    "label": "America/Antigua",
+                    "name": "America/Antigua"
+                  },
+                  {
+                    "label": "America/Araguaina",
+                    "name": "America/Araguaina"
+                  },
+                  {
+                    "label": "America/Argentina/La_Rioja",
+                    "name": "America/Argentina/La_Rioja"
+                  },
+                  {
+                    "label": "America/Argentina/Rio_Gallegos",
+                    "name": "America/Argentina/Rio_Gallegos"
+                  },
+                  {
+                    "label": "America/Argentina/Salta",
+                    "name": "America/Argentina/Salta"
+                  },
+                  {
+                    "label": "America/Argentina/San_Juan",
+                    "name": "America/Argentina/San_Juan"
+                  },
+                  {
+                    "label": "America/Argentina/San_Luis",
+                    "name": "America/Argentina/San_Luis"
+                  },
+                  {
+                    "label": "America/Argentina/Tucuman",
+                    "name": "America/Argentina/Tucuman"
+                  },
+                  {
+                    "label": "America/Argentina/Ushuaia",
+                    "name": "America/Argentina/Ushuaia"
+                  },
+                  {
+                    "label": "America/Aruba",
+                    "name": "America/Aruba"
+                  },
+                  {
+                    "label": "America/Asuncion",
+                    "name": "America/Asuncion"
+                  },
+                  {
+                    "label": "America/Bahia",
+                    "name": "America/Bahia"
+                  },
+                  {
+                    "label": "America/Bahia_Banderas",
+                    "name": "America/Bahia_Banderas"
+                  },
+                  {
+                    "label": "America/Barbados",
+                    "name": "America/Barbados"
+                  },
+                  {
+                    "label": "America/Belem",
+                    "name": "America/Belem"
+                  },
+                  {
+                    "label": "America/Belize",
+                    "name": "America/Belize"
+                  },
+                  {
+                    "label": "America/Blanc-Sablon",
+                    "name": "America/Blanc-Sablon"
+                  },
+                  {
+                    "label": "America/Boa_Vista",
+                    "name": "America/Boa_Vista"
+                  },
+                  {
+                    "label": "America/Bogota",
+                    "name": "America/Bogota"
+                  },
+                  {
+                    "label": "America/Boise",
+                    "name": "America/Boise"
+                  },
+                  {
+                    "label": "America/Buenos_Aires",
+                    "name": "America/Buenos_Aires"
+                  },
+                  {
+                    "label": "America/Cambridge_Bay",
+                    "name": "America/Cambridge_Bay"
+                  },
+                  {
+                    "label": "America/Campo_Grande",
+                    "name": "America/Campo_Grande"
+                  },
+                  {
+                    "label": "America/Cancun",
+                    "name": "America/Cancun"
+                  },
+                  {
+                    "label": "America/Caracas",
+                    "name": "America/Caracas"
+                  },
+                  {
+                    "label": "America/Catamarca",
+                    "name": "America/Catamarca"
+                  },
+                  {
+                    "label": "America/Cayenne",
+                    "name": "America/Cayenne"
+                  },
+                  {
+                    "label": "America/Cayman",
+                    "name": "America/Cayman"
+                  },
+                  {
+                    "label": "America/Chicago",
+                    "name": "America/Chicago"
+                  },
+                  {
+                    "label": "America/Chihuahua",
+                    "name": "America/Chihuahua"
+                  },
+                  {
+                    "label": "America/Ciudad_Juarez",
+                    "name": "America/Ciudad_Juarez"
+                  },
+                  {
+                    "label": "America/Coral_Harbour",
+                    "name": "America/Coral_Harbour"
+                  },
+                  {
+                    "label": "America/Cordoba",
+                    "name": "America/Cordoba"
+                  },
+                  {
+                    "label": "America/Costa_Rica",
+                    "name": "America/Costa_Rica"
+                  },
+                  {
+                    "label": "America/Coyhaique",
+                    "name": "America/Coyhaique"
+                  },
+                  {
+                    "label": "America/Creston",
+                    "name": "America/Creston"
+                  },
+                  {
+                    "label": "America/Cuiaba",
+                    "name": "America/Cuiaba"
+                  },
+                  {
+                    "label": "America/Curacao",
+                    "name": "America/Curacao"
+                  },
+                  {
+                    "label": "America/Danmarkshavn",
+                    "name": "America/Danmarkshavn"
+                  },
+                  {
+                    "label": "America/Dawson",
+                    "name": "America/Dawson"
+                  },
+                  {
+                    "label": "America/Dawson_Creek",
+                    "name": "America/Dawson_Creek"
+                  },
+                  {
+                    "label": "America/Denver",
+                    "name": "America/Denver"
+                  },
+                  {
+                    "label": "America/Detroit",
+                    "name": "America/Detroit"
+                  },
+                  {
+                    "label": "America/Dominica",
+                    "name": "America/Dominica"
+                  },
+                  {
+                    "label": "America/Edmonton",
+                    "name": "America/Edmonton"
+                  },
+                  {
+                    "label": "America/Eirunepe",
+                    "name": "America/Eirunepe"
+                  },
+                  {
+                    "label": "America/El_Salvador",
+                    "name": "America/El_Salvador"
+                  },
+                  {
+                    "label": "America/Fort_Nelson",
+                    "name": "America/Fort_Nelson"
+                  },
+                  {
+                    "label": "America/Fortaleza",
+                    "name": "America/Fortaleza"
+                  },
+                  {
+                    "label": "America/Glace_Bay",
+                    "name": "America/Glace_Bay"
+                  },
+                  {
+                    "label": "America/Godthab",
+                    "name": "America/Godthab"
+                  },
+                  {
+                    "label": "America/Goose_Bay",
+                    "name": "America/Goose_Bay"
+                  },
+                  {
+                    "label": "America/Grand_Turk",
+                    "name": "America/Grand_Turk"
+                  },
+                  {
+                    "label": "America/Grenada",
+                    "name": "America/Grenada"
+                  },
+                  {
+                    "label": "America/Guadeloupe",
+                    "name": "America/Guadeloupe"
+                  },
+                  {
+                    "label": "America/Guatemala",
+                    "name": "America/Guatemala"
+                  },
+                  {
+                    "label": "America/Guayaquil",
+                    "name": "America/Guayaquil"
+                  },
+                  {
+                    "label": "America/Guyana",
+                    "name": "America/Guyana"
+                  },
+                  {
+                    "label": "America/Halifax",
+                    "name": "America/Halifax"
+                  },
+                  {
+                    "label": "America/Havana",
+                    "name": "America/Havana"
+                  },
+                  {
+                    "label": "America/Hermosillo",
+                    "name": "America/Hermosillo"
+                  },
+                  {
+                    "label": "America/Indiana/Knox",
+                    "name": "America/Indiana/Knox"
+                  },
+                  {
+                    "label": "America/Indiana/Marengo",
+                    "name": "America/Indiana/Marengo"
+                  },
+                  {
+                    "label": "America/Indiana/Petersburg",
+                    "name": "America/Indiana/Petersburg"
+                  },
+                  {
+                    "label": "America/Indiana/Tell_City",
+                    "name": "America/Indiana/Tell_City"
+                  },
+                  {
+                    "label": "America/Indiana/Vevay",
+                    "name": "America/Indiana/Vevay"
+                  },
+                  {
+                    "label": "America/Indiana/Vincennes",
+                    "name": "America/Indiana/Vincennes"
+                  },
+                  {
+                    "label": "America/Indiana/Winamac",
+                    "name": "America/Indiana/Winamac"
+                  },
+                  {
+                    "label": "America/Indianapolis",
+                    "name": "America/Indianapolis"
+                  },
+                  {
+                    "label": "America/Inuvik",
+                    "name": "America/Inuvik"
+                  },
+                  {
+                    "label": "America/Iqaluit",
+                    "name": "America/Iqaluit"
+                  },
+                  {
+                    "label": "America/Jamaica",
+                    "name": "America/Jamaica"
+                  },
+                  {
+                    "label": "America/Jujuy",
+                    "name": "America/Jujuy"
+                  },
+                  {
+                    "label": "America/Juneau",
+                    "name": "America/Juneau"
+                  },
+                  {
+                    "label": "America/Kentucky/Monticello",
+                    "name": "America/Kentucky/Monticello"
+                  },
+                  {
+                    "label": "America/Kralendijk",
+                    "name": "America/Kralendijk"
+                  },
+                  {
+                    "label": "America/La_Paz",
+                    "name": "America/La_Paz"
+                  },
+                  {
+                    "label": "America/Lima",
+                    "name": "America/Lima"
+                  },
+                  {
+                    "label": "America/Los_Angeles",
+                    "name": "America/Los_Angeles"
+                  },
+                  {
+                    "label": "America/Louisville",
+                    "name": "America/Louisville"
+                  },
+                  {
+                    "label": "America/Lower_Princes",
+                    "name": "America/Lower_Princes"
+                  },
+                  {
+                    "label": "America/Maceio",
+                    "name": "America/Maceio"
+                  },
+                  {
+                    "label": "America/Managua",
+                    "name": "America/Managua"
+                  },
+                  {
+                    "label": "America/Manaus",
+                    "name": "America/Manaus"
+                  },
+                  {
+                    "label": "America/Marigot",
+                    "name": "America/Marigot"
+                  },
+                  {
+                    "label": "America/Martinique",
+                    "name": "America/Martinique"
+                  },
+                  {
+                    "label": "America/Matamoros",
+                    "name": "America/Matamoros"
+                  },
+                  {
+                    "label": "America/Mazatlan",
+                    "name": "America/Mazatlan"
+                  },
+                  {
+                    "label": "America/Mendoza",
+                    "name": "America/Mendoza"
+                  },
+                  {
+                    "label": "America/Menominee",
+                    "name": "America/Menominee"
+                  },
+                  {
+                    "label": "America/Merida",
+                    "name": "America/Merida"
+                  },
+                  {
+                    "label": "America/Metlakatla",
+                    "name": "America/Metlakatla"
+                  },
+                  {
+                    "label": "America/Mexico_City",
+                    "name": "America/Mexico_City"
+                  },
+                  {
+                    "label": "America/Miquelon",
+                    "name": "America/Miquelon"
+                  },
+                  {
+                    "label": "America/Moncton",
+                    "name": "America/Moncton"
+                  },
+                  {
+                    "label": "America/Monterrey",
+                    "name": "America/Monterrey"
+                  },
+                  {
+                    "label": "America/Montevideo",
+                    "name": "America/Montevideo"
+                  },
+                  {
+                    "label": "America/Montserrat",
+                    "name": "America/Montserrat"
+                  },
+                  {
+                    "label": "America/Nassau",
+                    "name": "America/Nassau"
+                  },
+                  {
+                    "label": "America/New_York",
+                    "name": "America/New_York"
+                  },
+                  {
+                    "label": "America/Nome",
+                    "name": "America/Nome"
+                  },
+                  {
+                    "label": "America/Noronha",
+                    "name": "America/Noronha"
+                  },
+                  {
+                    "label": "America/North_Dakota/Beulah",
+                    "name": "America/North_Dakota/Beulah"
+                  },
+                  {
+                    "label": "America/North_Dakota/Center",
+                    "name": "America/North_Dakota/Center"
+                  },
+                  {
+                    "label": "America/North_Dakota/New_Salem",
+                    "name": "America/North_Dakota/New_Salem"
+                  },
+                  {
+                    "label": "America/Ojinaga",
+                    "name": "America/Ojinaga"
+                  },
+                  {
+                    "label": "America/Panama",
+                    "name": "America/Panama"
+                  },
+                  {
+                    "label": "America/Paramaribo",
+                    "name": "America/Paramaribo"
+                  },
+                  {
+                    "label": "America/Phoenix",
+                    "name": "America/Phoenix"
+                  },
+                  {
+                    "label": "America/Port-au-Prince",
+                    "name": "America/Port-au-Prince"
+                  },
+                  {
+                    "label": "America/Port_of_Spain",
+                    "name": "America/Port_of_Spain"
+                  },
+                  {
+                    "label": "America/Porto_Velho",
+                    "name": "America/Porto_Velho"
+                  },
+                  {
+                    "label": "America/Puerto_Rico",
+                    "name": "America/Puerto_Rico"
+                  },
+                  {
+                    "label": "America/Punta_Arenas",
+                    "name": "America/Punta_Arenas"
+                  },
+                  {
+                    "label": "America/Rankin_Inlet",
+                    "name": "America/Rankin_Inlet"
+                  },
+                  {
+                    "label": "America/Recife",
+                    "name": "America/Recife"
+                  },
+                  {
+                    "label": "America/Regina",
+                    "name": "America/Regina"
+                  },
+                  {
+                    "label": "America/Resolute",
+                    "name": "America/Resolute"
+                  },
+                  {
+                    "label": "America/Rio_Branco",
+                    "name": "America/Rio_Branco"
+                  },
+                  {
+                    "label": "America/Santarem",
+                    "name": "America/Santarem"
+                  },
+                  {
+                    "label": "America/Santiago",
+                    "name": "America/Santiago"
+                  },
+                  {
+                    "label": "America/Santo_Domingo",
+                    "name": "America/Santo_Domingo"
+                  },
+                  {
+                    "label": "America/Sao_Paulo",
+                    "name": "America/Sao_Paulo"
+                  },
+                  {
+                    "label": "America/Scoresbysund",
+                    "name": "America/Scoresbysund"
+                  },
+                  {
+                    "label": "America/Sitka",
+                    "name": "America/Sitka"
+                  },
+                  {
+                    "label": "America/St_Barthelemy",
+                    "name": "America/St_Barthelemy"
+                  },
+                  {
+                    "label": "America/St_Johns",
+                    "name": "America/St_Johns"
+                  },
+                  {
+                    "label": "America/St_Kitts",
+                    "name": "America/St_Kitts"
+                  },
+                  {
+                    "label": "America/St_Lucia",
+                    "name": "America/St_Lucia"
+                  },
+                  {
+                    "label": "America/St_Thomas",
+                    "name": "America/St_Thomas"
+                  },
+                  {
+                    "label": "America/St_Vincent",
+                    "name": "America/St_Vincent"
+                  },
+                  {
+                    "label": "America/Swift_Current",
+                    "name": "America/Swift_Current"
+                  },
+                  {
+                    "label": "America/Tegucigalpa",
+                    "name": "America/Tegucigalpa"
+                  },
+                  {
+                    "label": "America/Thule",
+                    "name": "America/Thule"
+                  },
+                  {
+                    "label": "America/Tijuana",
+                    "name": "America/Tijuana"
+                  },
+                  {
+                    "label": "America/Toronto",
+                    "name": "America/Toronto"
+                  },
+                  {
+                    "label": "America/Tortola",
+                    "name": "America/Tortola"
+                  },
+                  {
+                    "label": "America/Vancouver",
+                    "name": "America/Vancouver"
+                  },
+                  {
+                    "label": "America/Whitehorse",
+                    "name": "America/Whitehorse"
+                  },
+                  {
+                    "label": "America/Winnipeg",
+                    "name": "America/Winnipeg"
+                  },
+                  {
+                    "label": "America/Yakutat",
+                    "name": "America/Yakutat"
+                  },
+                  {
+                    "label": "Antarctica/Casey",
+                    "name": "Antarctica/Casey"
+                  },
+                  {
+                    "label": "Antarctica/Davis",
+                    "name": "Antarctica/Davis"
+                  },
+                  {
+                    "label": "Antarctica/DumontDUrville",
+                    "name": "Antarctica/DumontDUrville"
+                  },
+                  {
+                    "label": "Antarctica/Macquarie",
+                    "name": "Antarctica/Macquarie"
+                  },
+                  {
+                    "label": "Antarctica/Mawson",
+                    "name": "Antarctica/Mawson"
+                  },
+                  {
+                    "label": "Antarctica/McMurdo",
+                    "name": "Antarctica/McMurdo"
+                  },
+                  {
+                    "label": "Antarctica/Palmer",
+                    "name": "Antarctica/Palmer"
+                  },
+                  {
+                    "label": "Antarctica/Rothera",
+                    "name": "Antarctica/Rothera"
+                  },
+                  {
+                    "label": "Antarctica/Syowa",
+                    "name": "Antarctica/Syowa"
+                  },
+                  {
+                    "label": "Antarctica/Troll",
+                    "name": "Antarctica/Troll"
+                  },
+                  {
+                    "label": "Antarctica/Vostok",
+                    "name": "Antarctica/Vostok"
+                  },
+                  {
+                    "label": "Arctic/Longyearbyen",
+                    "name": "Arctic/Longyearbyen"
+                  },
+                  {
+                    "label": "Asia/Aden",
+                    "name": "Asia/Aden"
+                  },
+                  {
+                    "label": "Asia/Almaty",
+                    "name": "Asia/Almaty"
+                  },
+                  {
+                    "label": "Asia/Amman",
+                    "name": "Asia/Amman"
+                  },
+                  {
+                    "label": "Asia/Anadyr",
+                    "name": "Asia/Anadyr"
+                  },
+                  {
+                    "label": "Asia/Aqtau",
+                    "name": "Asia/Aqtau"
+                  },
+                  {
+                    "label": "Asia/Aqtobe",
+                    "name": "Asia/Aqtobe"
+                  },
+                  {
+                    "label": "Asia/Ashgabat",
+                    "name": "Asia/Ashgabat"
+                  },
+                  {
+                    "label": "Asia/Atyrau",
+                    "name": "Asia/Atyrau"
+                  },
+                  {
+                    "label": "Asia/Baghdad",
+                    "name": "Asia/Baghdad"
+                  },
+                  {
+                    "label": "Asia/Bahrain",
+                    "name": "Asia/Bahrain"
+                  },
+                  {
+                    "label": "Asia/Baku",
+                    "name": "Asia/Baku"
+                  },
+                  {
+                    "label": "Asia/Bangkok",
+                    "name": "Asia/Bangkok"
+                  },
+                  {
+                    "label": "Asia/Barnaul",
+                    "name": "Asia/Barnaul"
+                  },
+                  {
+                    "label": "Asia/Beirut",
+                    "name": "Asia/Beirut"
+                  },
+                  {
+                    "label": "Asia/Bishkek",
+                    "name": "Asia/Bishkek"
+                  },
+                  {
+                    "label": "Asia/Brunei",
+                    "name": "Asia/Brunei"
+                  },
+                  {
+                    "label": "Asia/Calcutta",
+                    "name": "Asia/Calcutta"
+                  },
+                  {
+                    "label": "Asia/Chita",
+                    "name": "Asia/Chita"
+                  },
+                  {
+                    "label": "Asia/Colombo",
+                    "name": "Asia/Colombo"
+                  },
+                  {
+                    "label": "Asia/Damascus",
+                    "name": "Asia/Damascus"
+                  },
+                  {
+                    "label": "Asia/Dhaka",
+                    "name": "Asia/Dhaka"
+                  },
+                  {
+                    "label": "Asia/Dili",
+                    "name": "Asia/Dili"
+                  },
+                  {
+                    "label": "Asia/Dubai",
+                    "name": "Asia/Dubai"
+                  },
+                  {
+                    "label": "Asia/Dushanbe",
+                    "name": "Asia/Dushanbe"
+                  },
+                  {
+                    "label": "Asia/Famagusta",
+                    "name": "Asia/Famagusta"
+                  },
+                  {
+                    "label": "Asia/Gaza",
+                    "name": "Asia/Gaza"
+                  },
+                  {
+                    "label": "Asia/Hebron",
+                    "name": "Asia/Hebron"
+                  },
+                  {
+                    "label": "Asia/Hong_Kong",
+                    "name": "Asia/Hong_Kong"
+                  },
+                  {
+                    "label": "Asia/Hovd",
+                    "name": "Asia/Hovd"
+                  },
+                  {
+                    "label": "Asia/Irkutsk",
+                    "name": "Asia/Irkutsk"
+                  },
+                  {
+                    "label": "Asia/Jakarta",
+                    "name": "Asia/Jakarta"
+                  },
+                  {
+                    "label": "Asia/Jayapura",
+                    "name": "Asia/Jayapura"
+                  },
+                  {
+                    "label": "Asia/Jerusalem",
+                    "name": "Asia/Jerusalem"
+                  },
+                  {
+                    "label": "Asia/Kabul",
+                    "name": "Asia/Kabul"
+                  },
+                  {
+                    "label": "Asia/Kamchatka",
+                    "name": "Asia/Kamchatka"
+                  },
+                  {
+                    "label": "Asia/Karachi",
+                    "name": "Asia/Karachi"
+                  },
+                  {
+                    "label": "Asia/Katmandu",
+                    "name": "Asia/Katmandu"
+                  },
+                  {
+                    "label": "Asia/Khandyga",
+                    "name": "Asia/Khandyga"
+                  },
+                  {
+                    "label": "Asia/Krasnoyarsk",
+                    "name": "Asia/Krasnoyarsk"
+                  },
+                  {
+                    "label": "Asia/Kuala_Lumpur",
+                    "name": "Asia/Kuala_Lumpur"
+                  },
+                  {
+                    "label": "Asia/Kuching",
+                    "name": "Asia/Kuching"
+                  },
+                  {
+                    "label": "Asia/Kuwait",
+                    "name": "Asia/Kuwait"
+                  },
+                  {
+                    "label": "Asia/Macau",
+                    "name": "Asia/Macau"
+                  },
+                  {
+                    "label": "Asia/Magadan",
+                    "name": "Asia/Magadan"
+                  },
+                  {
+                    "label": "Asia/Makassar",
+                    "name": "Asia/Makassar"
+                  },
+                  {
+                    "label": "Asia/Manila",
+                    "name": "Asia/Manila"
+                  },
+                  {
+                    "label": "Asia/Muscat",
+                    "name": "Asia/Muscat"
+                  },
+                  {
+                    "label": "Asia/Nicosia",
+                    "name": "Asia/Nicosia"
+                  },
+                  {
+                    "label": "Asia/Novokuznetsk",
+                    "name": "Asia/Novokuznetsk"
+                  },
+                  {
+                    "label": "Asia/Novosibirsk",
+                    "name": "Asia/Novosibirsk"
+                  },
+                  {
+                    "label": "Asia/Omsk",
+                    "name": "Asia/Omsk"
+                  },
+                  {
+                    "label": "Asia/Oral",
+                    "name": "Asia/Oral"
+                  },
+                  {
+                    "label": "Asia/Phnom_Penh",
+                    "name": "Asia/Phnom_Penh"
+                  },
+                  {
+                    "label": "Asia/Pontianak",
+                    "name": "Asia/Pontianak"
+                  },
+                  {
+                    "label": "Asia/Pyongyang",
+                    "name": "Asia/Pyongyang"
+                  },
+                  {
+                    "label": "Asia/Qatar",
+                    "name": "Asia/Qatar"
+                  },
+                  {
+                    "label": "Asia/Qostanay",
+                    "name": "Asia/Qostanay"
+                  },
+                  {
+                    "label": "Asia/Qyzylorda",
+                    "name": "Asia/Qyzylorda"
+                  },
+                  {
+                    "label": "Asia/Rangoon",
+                    "name": "Asia/Rangoon"
+                  },
+                  {
+                    "label": "Asia/Riyadh",
+                    "name": "Asia/Riyadh"
+                  },
+                  {
+                    "label": "Asia/Saigon",
+                    "name": "Asia/Saigon"
+                  },
+                  {
+                    "label": "Asia/Sakhalin",
+                    "name": "Asia/Sakhalin"
+                  },
+                  {
+                    "label": "Asia/Samarkand",
+                    "name": "Asia/Samarkand"
+                  },
+                  {
+                    "label": "Asia/Seoul",
+                    "name": "Asia/Seoul"
+                  },
+                  {
+                    "label": "Asia/Shanghai",
+                    "name": "Asia/Shanghai"
+                  },
+                  {
+                    "label": "Asia/Singapore",
+                    "name": "Asia/Singapore"
+                  },
+                  {
+                    "label": "Asia/Srednekolymsk",
+                    "name": "Asia/Srednekolymsk"
+                  },
+                  {
+                    "label": "Asia/Taipei",
+                    "name": "Asia/Taipei"
+                  },
+                  {
+                    "label": "Asia/Tashkent",
+                    "name": "Asia/Tashkent"
+                  },
+                  {
+                    "label": "Asia/Tbilisi",
+                    "name": "Asia/Tbilisi"
+                  },
+                  {
+                    "label": "Asia/Tehran",
+                    "name": "Asia/Tehran"
+                  },
+                  {
+                    "label": "Asia/Thimphu",
+                    "name": "Asia/Thimphu"
+                  },
+                  {
+                    "label": "Asia/Tokyo",
+                    "name": "Asia/Tokyo"
+                  },
+                  {
+                    "label": "Asia/Tomsk",
+                    "name": "Asia/Tomsk"
+                  },
+                  {
+                    "label": "Asia/Ulaanbaatar",
+                    "name": "Asia/Ulaanbaatar"
+                  },
+                  {
+                    "label": "Asia/Urumqi",
+                    "name": "Asia/Urumqi"
+                  },
+                  {
+                    "label": "Asia/Ust-Nera",
+                    "name": "Asia/Ust-Nera"
+                  },
+                  {
+                    "label": "Asia/Vientiane",
+                    "name": "Asia/Vientiane"
+                  },
+                  {
+                    "label": "Asia/Vladivostok",
+                    "name": "Asia/Vladivostok"
+                  },
+                  {
+                    "label": "Asia/Yakutsk",
+                    "name": "Asia/Yakutsk"
+                  },
+                  {
+                    "label": "Asia/Yekaterinburg",
+                    "name": "Asia/Yekaterinburg"
+                  },
+                  {
+                    "label": "Asia/Yerevan",
+                    "name": "Asia/Yerevan"
+                  },
+                  {
+                    "label": "Atlantic/Azores",
+                    "name": "Atlantic/Azores"
+                  },
+                  {
+                    "label": "Atlantic/Bermuda",
+                    "name": "Atlantic/Bermuda"
+                  },
+                  {
+                    "label": "Atlantic/Canary",
+                    "name": "Atlantic/Canary"
+                  },
+                  {
+                    "label": "Atlantic/Cape_Verde",
+                    "name": "Atlantic/Cape_Verde"
+                  },
+                  {
+                    "label": "Atlantic/Faeroe",
+                    "name": "Atlantic/Faeroe"
+                  },
+                  {
+                    "label": "Atlantic/Madeira",
+                    "name": "Atlantic/Madeira"
+                  },
+                  {
+                    "label": "Atlantic/Reykjavik",
+                    "name": "Atlantic/Reykjavik"
+                  },
+                  {
+                    "label": "Atlantic/South_Georgia",
+                    "name": "Atlantic/South_Georgia"
+                  },
+                  {
+                    "label": "Atlantic/St_Helena",
+                    "name": "Atlantic/St_Helena"
+                  },
+                  {
+                    "label": "Atlantic/Stanley",
+                    "name": "Atlantic/Stanley"
+                  },
+                  {
+                    "label": "Australia/Adelaide",
+                    "name": "Australia/Adelaide"
+                  },
+                  {
+                    "label": "Australia/Brisbane",
+                    "name": "Australia/Brisbane"
+                  },
+                  {
+                    "label": "Australia/Broken_Hill",
+                    "name": "Australia/Broken_Hill"
+                  },
+                  {
+                    "label": "Australia/Darwin",
+                    "name": "Australia/Darwin"
+                  },
+                  {
+                    "label": "Australia/Eucla",
+                    "name": "Australia/Eucla"
+                  },
+                  {
+                    "label": "Australia/Hobart",
+                    "name": "Australia/Hobart"
+                  },
+                  {
+                    "label": "Australia/Lindeman",
+                    "name": "Australia/Lindeman"
+                  },
+                  {
+                    "label": "Australia/Lord_Howe",
+                    "name": "Australia/Lord_Howe"
+                  },
+                  {
+                    "label": "Australia/Melbourne",
+                    "name": "Australia/Melbourne"
+                  },
+                  {
+                    "label": "Australia/Perth",
+                    "name": "Australia/Perth"
+                  },
+                  {
+                    "label": "Australia/Sydney",
+                    "name": "Australia/Sydney"
+                  },
+                  {
+                    "label": "Europe/Amsterdam",
+                    "name": "Europe/Amsterdam"
+                  },
+                  {
+                    "label": "Europe/Andorra",
+                    "name": "Europe/Andorra"
+                  },
+                  {
+                    "label": "Europe/Astrakhan",
+                    "name": "Europe/Astrakhan"
+                  },
+                  {
+                    "label": "Europe/Athens",
+                    "name": "Europe/Athens"
+                  },
+                  {
+                    "label": "Europe/Belgrade",
+                    "name": "Europe/Belgrade"
+                  },
+                  {
+                    "label": "Europe/Berlin",
+                    "name": "Europe/Berlin"
+                  },
+                  {
+                    "label": "Europe/Bratislava",
+                    "name": "Europe/Bratislava"
+                  },
+                  {
+                    "label": "Europe/Brussels",
+                    "name": "Europe/Brussels"
+                  },
+                  {
+                    "label": "Europe/Bucharest",
+                    "name": "Europe/Bucharest"
+                  },
+                  {
+                    "label": "Europe/Budapest",
+                    "name": "Europe/Budapest"
+                  },
+                  {
+                    "label": "Europe/Busingen",
+                    "name": "Europe/Busingen"
+                  },
+                  {
+                    "label": "Europe/Chisinau",
+                    "name": "Europe/Chisinau"
+                  },
+                  {
+                    "label": "Europe/Copenhagen",
+                    "name": "Europe/Copenhagen"
+                  },
+                  {
+                    "label": "Europe/Dublin",
+                    "name": "Europe/Dublin"
+                  },
+                  {
+                    "label": "Europe/Gibraltar",
+                    "name": "Europe/Gibraltar"
+                  },
+                  {
+                    "label": "Europe/Guernsey",
+                    "name": "Europe/Guernsey"
+                  },
+                  {
+                    "label": "Europe/Helsinki",
+                    "name": "Europe/Helsinki"
+                  },
+                  {
+                    "label": "Europe/Isle_of_Man",
+                    "name": "Europe/Isle_of_Man"
+                  },
+                  {
+                    "label": "Europe/Istanbul",
+                    "name": "Europe/Istanbul"
+                  },
+                  {
+                    "label": "Europe/Jersey",
+                    "name": "Europe/Jersey"
+                  },
+                  {
+                    "label": "Europe/Kaliningrad",
+                    "name": "Europe/Kaliningrad"
+                  },
+                  {
+                    "label": "Europe/Kiev",
+                    "name": "Europe/Kiev"
+                  },
+                  {
+                    "label": "Europe/Kirov",
+                    "name": "Europe/Kirov"
+                  },
+                  {
+                    "label": "Europe/Lisbon",
+                    "name": "Europe/Lisbon"
+                  },
+                  {
+                    "label": "Europe/Ljubljana",
+                    "name": "Europe/Ljubljana"
+                  },
+                  {
+                    "label": "Europe/London",
+                    "name": "Europe/London"
+                  },
+                  {
+                    "label": "Europe/Luxembourg",
+                    "name": "Europe/Luxembourg"
+                  },
+                  {
+                    "label": "Europe/Madrid",
+                    "name": "Europe/Madrid"
+                  },
+                  {
+                    "label": "Europe/Malta",
+                    "name": "Europe/Malta"
+                  },
+                  {
+                    "label": "Europe/Mariehamn",
+                    "name": "Europe/Mariehamn"
+                  },
+                  {
+                    "label": "Europe/Minsk",
+                    "name": "Europe/Minsk"
+                  },
+                  {
+                    "label": "Europe/Monaco",
+                    "name": "Europe/Monaco"
+                  },
+                  {
+                    "label": "Europe/Moscow",
+                    "name": "Europe/Moscow"
+                  },
+                  {
+                    "label": "Europe/Oslo",
+                    "name": "Europe/Oslo"
+                  },
+                  {
+                    "label": "Europe/Paris",
+                    "name": "Europe/Paris"
+                  },
+                  {
+                    "label": "Europe/Podgorica",
+                    "name": "Europe/Podgorica"
+                  },
+                  {
+                    "label": "Europe/Prague",
+                    "name": "Europe/Prague"
+                  },
+                  {
+                    "label": "Europe/Riga",
+                    "name": "Europe/Riga"
+                  },
+                  {
+                    "label": "Europe/Rome",
+                    "name": "Europe/Rome"
+                  },
+                  {
+                    "label": "Europe/Samara",
+                    "name": "Europe/Samara"
+                  },
+                  {
+                    "label": "Europe/San_Marino",
+                    "name": "Europe/San_Marino"
+                  },
+                  {
+                    "label": "Europe/Sarajevo",
+                    "name": "Europe/Sarajevo"
+                  },
+                  {
+                    "label": "Europe/Saratov",
+                    "name": "Europe/Saratov"
+                  },
+                  {
+                    "label": "Europe/Simferopol",
+                    "name": "Europe/Simferopol"
+                  },
+                  {
+                    "label": "Europe/Skopje",
+                    "name": "Europe/Skopje"
+                  },
+                  {
+                    "label": "Europe/Sofia",
+                    "name": "Europe/Sofia"
+                  },
+                  {
+                    "label": "Europe/Stockholm",
+                    "name": "Europe/Stockholm"
+                  },
+                  {
+                    "label": "Europe/Tallinn",
+                    "name": "Europe/Tallinn"
+                  },
+                  {
+                    "label": "Europe/Tirane",
+                    "name": "Europe/Tirane"
+                  },
+                  {
+                    "label": "Europe/Ulyanovsk",
+                    "name": "Europe/Ulyanovsk"
+                  },
+                  {
+                    "label": "Europe/Vaduz",
+                    "name": "Europe/Vaduz"
+                  },
+                  {
+                    "label": "Europe/Vatican",
+                    "name": "Europe/Vatican"
+                  },
+                  {
+                    "label": "Europe/Vienna",
+                    "name": "Europe/Vienna"
+                  },
+                  {
+                    "label": "Europe/Vilnius",
+                    "name": "Europe/Vilnius"
+                  },
+                  {
+                    "label": "Europe/Volgograd",
+                    "name": "Europe/Volgograd"
+                  },
+                  {
+                    "label": "Europe/Warsaw",
+                    "name": "Europe/Warsaw"
+                  },
+                  {
+                    "label": "Europe/Zagreb",
+                    "name": "Europe/Zagreb"
+                  },
+                  {
+                    "label": "Europe/Zurich",
+                    "name": "Europe/Zurich"
+                  },
+                  {
+                    "label": "Indian/Antananarivo",
+                    "name": "Indian/Antananarivo"
+                  },
+                  {
+                    "label": "Indian/Chagos",
+                    "name": "Indian/Chagos"
+                  },
+                  {
+                    "label": "Indian/Christmas",
+                    "name": "Indian/Christmas"
+                  },
+                  {
+                    "label": "Indian/Cocos",
+                    "name": "Indian/Cocos"
+                  },
+                  {
+                    "label": "Indian/Comoro",
+                    "name": "Indian/Comoro"
+                  },
+                  {
+                    "label": "Indian/Kerguelen",
+                    "name": "Indian/Kerguelen"
+                  },
+                  {
+                    "label": "Indian/Mahe",
+                    "name": "Indian/Mahe"
+                  },
+                  {
+                    "label": "Indian/Maldives",
+                    "name": "Indian/Maldives"
+                  },
+                  {
+                    "label": "Indian/Mauritius",
+                    "name": "Indian/Mauritius"
+                  },
+                  {
+                    "label": "Indian/Mayotte",
+                    "name": "Indian/Mayotte"
+                  },
+                  {
+                    "label": "Indian/Reunion",
+                    "name": "Indian/Reunion"
+                  },
+                  {
+                    "label": "Pacific/Apia",
+                    "name": "Pacific/Apia"
+                  },
+                  {
+                    "label": "Pacific/Auckland",
+                    "name": "Pacific/Auckland"
+                  },
+                  {
+                    "label": "Pacific/Bougainville",
+                    "name": "Pacific/Bougainville"
+                  },
+                  {
+                    "label": "Pacific/Chatham",
+                    "name": "Pacific/Chatham"
+                  },
+                  {
+                    "label": "Pacific/Easter",
+                    "name": "Pacific/Easter"
+                  },
+                  {
+                    "label": "Pacific/Efate",
+                    "name": "Pacific/Efate"
+                  },
+                  {
+                    "label": "Pacific/Enderbury",
+                    "name": "Pacific/Enderbury"
+                  },
+                  {
+                    "label": "Pacific/Fakaofo",
+                    "name": "Pacific/Fakaofo"
+                  },
+                  {
+                    "label": "Pacific/Fiji",
+                    "name": "Pacific/Fiji"
+                  },
+                  {
+                    "label": "Pacific/Funafuti",
+                    "name": "Pacific/Funafuti"
+                  },
+                  {
+                    "label": "Pacific/Galapagos",
+                    "name": "Pacific/Galapagos"
+                  },
+                  {
+                    "label": "Pacific/Gambier",
+                    "name": "Pacific/Gambier"
+                  },
+                  {
+                    "label": "Pacific/Guadalcanal",
+                    "name": "Pacific/Guadalcanal"
+                  },
+                  {
+                    "label": "Pacific/Guam",
+                    "name": "Pacific/Guam"
+                  },
+                  {
+                    "label": "Pacific/Honolulu",
+                    "name": "Pacific/Honolulu"
+                  },
+                  {
+                    "label": "Pacific/Kiritimati",
+                    "name": "Pacific/Kiritimati"
+                  },
+                  {
+                    "label": "Pacific/Kosrae",
+                    "name": "Pacific/Kosrae"
+                  },
+                  {
+                    "label": "Pacific/Kwajalein",
+                    "name": "Pacific/Kwajalein"
+                  },
+                  {
+                    "label": "Pacific/Majuro",
+                    "name": "Pacific/Majuro"
+                  },
+                  {
+                    "label": "Pacific/Marquesas",
+                    "name": "Pacific/Marquesas"
+                  },
+                  {
+                    "label": "Pacific/Midway",
+                    "name": "Pacific/Midway"
+                  },
+                  {
+                    "label": "Pacific/Nauru",
+                    "name": "Pacific/Nauru"
+                  },
+                  {
+                    "label": "Pacific/Niue",
+                    "name": "Pacific/Niue"
+                  },
+                  {
+                    "label": "Pacific/Norfolk",
+                    "name": "Pacific/Norfolk"
+                  },
+                  {
+                    "label": "Pacific/Noumea",
+                    "name": "Pacific/Noumea"
+                  },
+                  {
+                    "label": "Pacific/Pago_Pago",
+                    "name": "Pacific/Pago_Pago"
+                  },
+                  {
+                    "label": "Pacific/Palau",
+                    "name": "Pacific/Palau"
+                  },
+                  {
+                    "label": "Pacific/Pitcairn",
+                    "name": "Pacific/Pitcairn"
+                  },
+                  {
+                    "label": "Pacific/Ponape",
+                    "name": "Pacific/Ponape"
+                  },
+                  {
+                    "label": "Pacific/Port_Moresby",
+                    "name": "Pacific/Port_Moresby"
+                  },
+                  {
+                    "label": "Pacific/Rarotonga",
+                    "name": "Pacific/Rarotonga"
+                  },
+                  {
+                    "label": "Pacific/Saipan",
+                    "name": "Pacific/Saipan"
+                  },
+                  {
+                    "label": "Pacific/Tahiti",
+                    "name": "Pacific/Tahiti"
+                  },
+                  {
+                    "label": "Pacific/Tarawa",
+                    "name": "Pacific/Tarawa"
+                  },
+                  {
+                    "label": "Pacific/Tongatapu",
+                    "name": "Pacific/Tongatapu"
+                  },
+                  {
+                    "label": "Pacific/Truk",
+                    "name": "Pacific/Truk"
+                  },
+                  {
+                    "label": "Pacific/Wake",
+                    "name": "Pacific/Wake"
+                  },
+                  {
+                    "label": "Pacific/Wallis",
+                    "name": "Pacific/Wallis"
+                  }
+                ],
+                "show": {
+                  "startInputType": "scheduleInput"
+                },
+                "type": "options"
+              },
+              {
+                "default": "text",
+                "description": "How the schedule should invoke this flow on each fire.",
+                "display": false,
+                "id": "startAgentflow_0-input-scheduleInputMode-options",
+                "label": "Schedule Input Mode",
+                "name": "scheduleInputMode",
+                "options": [
+                  {
+                    "description": "Pass a fixed text string as the question on every fire",
+                    "label": "Default Text Input",
+                    "name": "text"
+                  },
+                  {
+                    "description": "Pass default values for the form fields below on every fire",
+                    "label": "Form Input",
+                    "name": "form"
+                  },
+                  {
+                    "description": "Fire with no input.",
+                    "label": "No Input",
+                    "name": "none"
+                  }
+                ],
+                "show": {
+                  "startInputType": "scheduleInput"
+                },
+                "type": "options"
+              },
+              {
+                "description": "Default question/input passed to the flow when it is triggered by the scheduler.",
+                "display": false,
+                "id": "startAgentflow_0-input-scheduleDefaultInput-string",
+                "label": "Default Input",
+                "name": "scheduleDefaultInput",
+                "placeholder": "Run the daily report",
+                "rows": 4,
+                "show": {
+                  "scheduleInputMode": "text",
+                  "startInputType": "scheduleInput"
+                },
+                "type": "string"
+              },
+              {
+                "array": [
+                  {
+                    "default": "string",
+                    "label": "Type",
+                    "name": "type",
+                    "options": [
+                      {
+                        "label": "String",
+                        "name": "string"
+                      },
+                      {
+                        "label": "Number",
+                        "name": "number"
+                      },
+                      {
+                        "label": "Boolean",
+                        "name": "boolean"
+                      },
+                      {
+                        "label": "Options",
+                        "name": "options"
+                      }
+                    ],
+                    "type": "options"
+                  },
+                  {
+                    "label": "Label",
+                    "name": "label",
+                    "placeholder": "Label for the input",
+                    "type": "string"
+                  },
+                  {
+                    "description": "Variable name must be camel case. For example: firstName, lastName, etc.",
+                    "label": "Variable Name",
+                    "name": "name",
+                    "placeholder": "Variable name for the input (must be camel case)",
+                    "type": "string"
+                  },
+                  {
+                    "array": [
+                      {
+                        "label": "Option",
+                        "name": "option",
+                        "type": "string"
+                      }
+                    ],
+                    "label": "Add Options",
+                    "name": "addOptions",
+                    "show": {
+                      "scheduleFormInputTypes[$index].type": "options"
+                    },
+                    "type": "array"
+                  }
+                ],
+                "description": "Define the typed fields this scheduled flow receives on each fire.",
+                "display": false,
+                "id": "startAgentflow_0-input-scheduleFormInputTypes-array",
+                "label": "Form Fields",
+                "name": "scheduleFormInputTypes",
+                "show": {
+                  "scheduleInputMode": "form",
+                  "startInputType": "scheduleInput"
+                },
+                "type": "array"
+              },
+              {
+                "description": "Default values for the form fields above, as a JSON object keyed by variable name. Example: { \"team\": \"engineering\", \"metric\": \"p95\" }",
+                "display": false,
+                "id": "startAgentflow_0-input-scheduleFormDefaults-json",
+                "label": "Default Form Values",
+                "name": "scheduleFormDefaults",
+                "optional": true,
+                "show": {
+                  "scheduleInputMode": "form",
+                  "startInputType": "scheduleInput"
+                },
+                "type": "json"
+              },
+              {
+                "description": "Start fresh for every execution without past chat history",
+                "display": true,
+                "id": "startAgentflow_0-input-startEphemeralMemory-boolean",
+                "label": "Ephemeral Memory",
+                "name": "startEphemeralMemory",
+                "optional": true,
+                "type": "boolean"
+              },
+              {
+                "array": [
+                  {
+                    "label": "Key",
+                    "name": "key",
+                    "placeholder": "Foo",
+                    "type": "string"
+                  },
+                  {
+                    "label": "Value",
+                    "name": "value",
+                    "optional": true,
+                    "placeholder": "Bar",
+                    "type": "string"
+                  }
+                ],
+                "description": "Runtime state during the execution of the workflow",
+                "display": true,
+                "id": "startAgentflow_0-input-startState-array",
+                "label": "Flow State",
+                "name": "startState",
+                "optional": true,
+                "type": "array"
+              },
+              {
+                "description": "Persist the state in the same session",
+                "display": true,
+                "id": "startAgentflow_0-input-startPersistState-boolean",
+                "label": "Persist State",
+                "name": "startPersistState",
+                "optional": true,
+                "type": "boolean"
+              }
+            ],
+            "inputs": {
+              "callbackSecret": "",
+              "callbackUrl": "",
+              "formDescription": "",
+              "formInputTypes": "",
+              "formTitle": "",
+              "scheduleCronExpression": "",
+              "scheduleDefaultInput": "",
+              "scheduleEndDate": "",
+              "scheduleFormDefaults": "",
+              "scheduleFormInputTypes": "",
+              "scheduleFrequency": "",
+              "scheduleInputMode": "text",
+              "scheduleOnDayOfMonth": "",
+              "scheduleOnDayOfWeek": "",
+              "scheduleOnMinute": "",
+              "scheduleOnTime": "",
+              "scheduleTimezone": "UTC",
+              "scheduleType": "visualPicker",
+              "startEphemeralMemory": "",
+              "startInputType": "chatInput",
+              "startPersistState": "",
+              "startState": "",
+              "webhookBodyParams": "",
+              "webhookContentType": "application/json",
+              "webhookDefaultInput": "",
+              "webhookEnableAuth": "",
+              "webhookEnableValidation": "",
+              "webhookHeaderParams": "",
+              "webhookInputMode": "text",
+              "webhookMethod": "POST",
+              "webhookQueryParams": "",
+              "webhookResponseMode": "sync",
+              "webhookSecret": "",
+              "webhookSignatureHeader": "",
+              "webhookSignatureType": "hmac-sha256",
+              "webhookURL": ""
+            },
+            "label": "Start",
+            "name": "startAgentflow",
+            "outputAnchors": [
+              {
+                "id": "startAgentflow_0-output-startAgentflow",
+                "label": "Start",
+                "name": "startAgentflow"
+              }
+            ],
+            "outputs": {},
+            "position": {
+              "x": 100,
+              "y": 100
+            },
+            "selected": false,
+            "type": "Start",
+            "version": 1.4
+          },
+          "height": 65,
+          "id": "startAgentflow_0",
+          "position": {
+            "x": 100,
+            "y": 100
+          },
+          "positionAbsolute": {
+            "x": 100,
+            "y": 100
+          },
+          "type": "agentFlow",
+          "width": 102
+        },
+        {
+          "data": {
+            "baseClasses": [
+              "Agent"
+            ],
+            "category": "Agent Flows",
+            "color": "#4DD0E1",
+            "description": "Dynamically choose and utilize tools during runtime, enabling multi-step reasoning",
+            "filePath": "/Users/limber/Documents/09Holcim/Holcim AI Core/packages/server/node_modules/flowise-components/dist/nodes/agentflow/Agent/Agent.js",
+            "id": "agentAgentflow_0",
+            "inputAnchors": [],
+            "inputParams": [
+              {
+                "display": true,
+                "id": "agentAgentflow_0-input-agentModel-asyncOptions",
+                "label": "Model",
+                "loadConfig": true,
+                "loadMethod": "listModels",
+                "name": "agentModel",
+                "type": "asyncOptions"
+              },
+              {
+                "acceptVariable": true,
+                "array": [
+                  {
+                    "label": "Role",
+                    "name": "role",
+                    "options": [
+                      {
+                        "label": "System",
+                        "name": "system"
+                      },
+                      {
+                        "label": "Assistant",
+                        "name": "assistant"
+                      },
+                      {
+                        "label": "Developer",
+                        "name": "developer"
+                      },
+                      {
+                        "label": "User",
+                        "name": "user"
+                      }
+                    ],
+                    "type": "options"
+                  },
+                  {
+                    "acceptVariable": true,
+                    "generateInstruction": true,
+                    "label": "Content",
+                    "name": "content",
+                    "rows": 4,
+                    "type": "string"
+                  }
+                ],
+                "display": true,
+                "id": "agentAgentflow_0-input-agentMessages-array",
+                "label": "Messages",
+                "name": "agentMessages",
+                "optional": true,
+                "type": "array"
+              },
+              {
+                "display": true,
+                "id": "agentAgentflow_0-input-agentToolsBuiltInOpenAI-multiOptions",
+                "label": "OpenAI Built-in Tools",
+                "name": "agentToolsBuiltInOpenAI",
+                "optional": true,
+                "options": [
+                  {
+                    "description": "Search the web for the latest information",
+                    "label": "Web Search",
+                    "name": "web_search_preview"
+                  },
+                  {
+                    "description": "Write and run Python code in a sandboxed environment",
+                    "label": "Code Interpreter",
+                    "name": "code_interpreter"
+                  },
+                  {
+                    "description": "Generate images based on a text prompt",
+                    "label": "Image Generation",
+                    "name": "image_generation"
+                  }
+                ],
+                "show": {
+                  "agentModel": "chatOpenAI"
+                },
+                "type": "multiOptions"
+              },
+              {
+                "display": false,
+                "id": "agentAgentflow_0-input-agentToolsBuiltInGemini-multiOptions",
+                "label": "Gemini Built-in Tools",
+                "name": "agentToolsBuiltInGemini",
+                "optional": true,
+                "options": [
+                  {
+                    "description": "Extract content from given URLs",
+                    "label": "URL Context",
+                    "name": "urlContext"
+                  },
+                  {
+                    "description": "Search real-time web content",
+                    "label": "Google Search",
+                    "name": "googleSearch"
+                  },
+                  {
+                    "description": "Write and run Python code in a sandboxed environment",
+                    "label": "Code Execution",
+                    "name": "codeExecution"
+                  }
+                ],
+                "show": {
+                  "agentModel": "chatGoogleGenerativeAI"
+                },
+                "type": "multiOptions"
+              },
+              {
+                "display": false,
+                "id": "agentAgentflow_0-input-agentToolsBuiltInAnthropic-multiOptions",
+                "label": "Anthropic Built-in Tools",
+                "name": "agentToolsBuiltInAnthropic",
+                "optional": true,
+                "options": [
+                  {
+                    "description": "Search the web for the latest information",
+                    "label": "Web Search",
+                    "name": "web_search_20250305"
+                  },
+                  {
+                    "description": "Retrieve full content from specified web pages",
+                    "label": "Web Fetch",
+                    "name": "web_fetch_20250910"
+                  }
+                ],
+                "show": {
+                  "agentModel": "chatAnthropic"
+                },
+                "type": "multiOptions"
+              },
+              {
+                "array": [
+                  {
+                    "label": "Tool",
+                    "loadConfig": true,
+                    "loadMethod": "listTools",
+                    "name": "agentSelectedTool",
+                    "type": "asyncOptions"
+                  },
+                  {
+                    "label": "Require Human Input",
+                    "name": "agentSelectedToolRequiresHumanInput",
+                    "optional": true,
+                    "type": "boolean"
+                  }
+                ],
+                "display": true,
+                "id": "agentAgentflow_0-input-agentTools-array",
+                "label": "Tools",
+                "name": "agentTools",
+                "optional": true,
+                "type": "array"
+              },
+              {
+                "array": [
+                  {
+                    "label": "Document Store",
+                    "loadMethod": "listStores",
+                    "name": "documentStore",
+                    "type": "asyncOptions"
+                  },
+                  {
+                    "generateDocStoreDescription": true,
+                    "label": "Describe Knowledge",
+                    "name": "docStoreDescription",
+                    "placeholder": "Describe what the knowledge base is about, this is useful for the AI to know when and how to search for correct information",
+                    "rows": 4,
+                    "type": "string"
+                  },
+                  {
+                    "label": "Return Source Documents",
+                    "name": "returnSourceDocuments",
+                    "optional": true,
+                    "type": "boolean"
+                  }
+                ],
+                "client": [
+                  "agentflowv2"
+                ],
+                "description": "Give your agent context about different document sources. Document stores must be upserted in advance.",
+                "display": true,
+                "id": "agentAgentflow_0-input-agentKnowledgeDocumentStores-array",
+                "label": "Knowledge (Document Stores)",
+                "name": "agentKnowledgeDocumentStores",
+                "optional": true,
+                "type": "array"
+              },
+              {
+                "array": [
+                  {
+                    "label": "Vector Store",
+                    "loadConfig": true,
+                    "loadMethod": "listVectorStores",
+                    "name": "vectorStore",
+                    "type": "asyncOptions"
+                  },
+                  {
+                    "label": "Embedding Model",
+                    "loadConfig": true,
+                    "loadMethod": "listEmbeddings",
+                    "name": "embeddingModel",
+                    "type": "asyncOptions"
+                  },
+                  {
+                    "label": "Knowledge Name",
+                    "name": "knowledgeName",
+                    "placeholder": "A short name for the knowledge base, this is useful for the AI to know when and how to search for correct information",
+                    "type": "string"
+                  },
+                  {
+                    "label": "Describe Knowledge",
+                    "name": "knowledgeDescription",
+                    "placeholder": "Describe what the knowledge base is about, this is useful for the AI to know when and how to search for correct information",
+                    "rows": 4,
+                    "type": "string"
+                  },
+                  {
+                    "description": "Return each result through a template, so metadata such as the source reaches the answer",
+                    "label": "Custom Result Format",
+                    "name": "useResultFormat",
+                    "optional": true,
+                    "type": "boolean"
+                  },
+                  {
+                    "description": "Use {{context}} for the document content and {{metadata.key}} for a metadata value, as in the Custom Retriever",
+                    "label": "Result Format",
+                    "name": "resultFormat",
+                    "optional": true,
+                    "placeholder": "{{context}}\nSource: {{metadata.source}}",
+                    "rows": 4,
+                    "show": {
+                      "agentKnowledgeVSEmbeddings[$index].useResultFormat": true
+                    },
+                    "type": "string"
+                  },
+                  {
+                    "label": "Return Source Documents",
+                    "name": "returnSourceDocuments",
+                    "optional": true,
+                    "type": "boolean"
+                  }
+                ],
+                "client": [
+                  "agentflowv2"
+                ],
+                "description": "Give your agent context about different document sources from existing vector stores and embeddings",
+                "display": true,
+                "id": "agentAgentflow_0-input-agentKnowledgeVSEmbeddings-array",
+                "label": "Knowledge (Vector Embeddings)",
+                "name": "agentKnowledgeVSEmbeddings",
+                "optional": true,
+                "type": "array"
+              },
+              {
+                "default": true,
+                "description": "Enable memory for the conversation thread",
+                "display": true,
+                "id": "agentAgentflow_0-input-agentEnableMemory-boolean",
+                "label": "Enable Memory",
+                "name": "agentEnableMemory",
+                "optional": true,
+                "type": "boolean"
+              },
+              {
+                "default": "allMessages",
+                "display": true,
+                "id": "agentAgentflow_0-input-agentMemoryType-options",
+                "label": "Memory Type",
+                "name": "agentMemoryType",
+                "optional": true,
+                "options": [
+                  {
+                    "description": "Retrieve all messages from the conversation",
+                    "label": "All Messages",
+                    "name": "allMessages"
+                  },
+                  {
+                    "description": "Uses a fixed window size to surface the last N messages",
+                    "label": "Window Size",
+                    "name": "windowSize"
+                  },
+                  {
+                    "description": "Summarizes the whole conversation",
+                    "label": "Conversation Summary",
+                    "name": "conversationSummary"
+                  },
+                  {
+                    "description": "Summarize conversations once token limit is reached. Default to 2000",
+                    "label": "Conversation Summary Buffer",
+                    "name": "conversationSummaryBuffer"
+                  }
+                ],
+                "show": {
+                  "agentEnableMemory": true
+                },
+                "type": "options"
+              },
+              {
+                "default": "20",
+                "description": "Uses a fixed window size to surface the last N messages",
+                "display": false,
+                "id": "agentAgentflow_0-input-agentMemoryWindowSize-number",
+                "label": "Window Size",
+                "name": "agentMemoryWindowSize",
+                "show": {
+                  "agentMemoryType": "windowSize"
+                },
+                "type": "number"
+              },
+              {
+                "default": "2000",
+                "description": "Summarize conversations once token limit is reached. Default to 2000",
+                "display": false,
+                "id": "agentAgentflow_0-input-agentMemoryMaxTokenLimit-number",
+                "label": "Max Token Limit",
+                "name": "agentMemoryMaxTokenLimit",
+                "show": {
+                  "agentMemoryType": "conversationSummaryBuffer"
+                },
+                "type": "number"
+              },
+              {
+                "acceptVariable": true,
+                "description": "Add an input message as user message at the end of the conversation",
+                "display": true,
+                "id": "agentAgentflow_0-input-agentUserMessage-string",
+                "label": "Input Message",
+                "name": "agentUserMessage",
+                "optional": true,
+                "rows": 4,
+                "show": {
+                  "agentEnableMemory": true
+                },
+                "type": "string"
+              },
+              {
+                "default": "userMessage",
+                "display": true,
+                "id": "agentAgentflow_0-input-agentReturnResponseAs-options",
+                "label": "Return Response As",
+                "name": "agentReturnResponseAs",
+                "options": [
+                  {
+                    "label": "User Message",
+                    "name": "userMessage"
+                  },
+                  {
+                    "label": "Assistant Message",
+                    "name": "assistantMessage"
+                  }
+                ],
+                "type": "options"
+              },
+              {
+                "acceptVariable": true,
+                "array": [
+                  {
+                    "label": "Key",
+                    "name": "key",
+                    "type": "string"
+                  },
+                  {
+                    "label": "Type",
+                    "name": "type",
+                    "options": [
+                      {
+                        "label": "String",
+                        "name": "string"
+                      },
+                      {
+                        "label": "String Array",
+                        "name": "stringArray"
+                      },
+                      {
+                        "label": "Number",
+                        "name": "number"
+                      },
+                      {
+                        "label": "Boolean",
+                        "name": "boolean"
+                      },
+                      {
+                        "label": "Enum",
+                        "name": "enum"
+                      },
+                      {
+                        "label": "JSON Array",
+                        "name": "jsonArray"
+                      }
+                    ],
+                    "type": "options"
+                  },
+                  {
+                    "description": "Enum values. Separated by comma",
+                    "label": "Enum Values",
+                    "name": "enumValues",
+                    "optional": true,
+                    "placeholder": "value1, value2, value3",
+                    "show": {
+                      "agentStructuredOutput[$index].type": "enum"
+                    },
+                    "type": "string"
+                  },
+                  {
+                    "description": "JSON schema for the structured output",
+                    "hideCodeExecute": true,
+                    "label": "JSON Schema",
+                    "name": "jsonSchema",
+                    "optional": true,
+                    "placeholder": "{\n    \"answer\": {\n        \"type\": \"string\",\n        \"description\": \"Value of the answer\"\n    },\n    \"reason\": {\n        \"type\": \"string\",\n        \"description\": \"Reason for the answer\"\n    },\n    \"optional\": {\n        \"type\": \"boolean\"\n    },\n    \"count\": {\n        \"type\": \"number\"\n    },\n    \"children\": {\n        \"type\": \"array\",\n        \"items\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"value\": {\n                    \"type\": \"string\",\n                    \"description\": \"Value of the children's answer\"\n                }\n            }\n        }\n    }\n}",
+                    "show": {
+                      "agentStructuredOutput[$index].type": "jsonArray"
+                    },
+                    "type": "code"
+                  },
+                  {
+                    "label": "Description",
+                    "name": "description",
+                    "placeholder": "Description of the key",
+                    "type": "string"
+                  }
+                ],
+                "description": "Instruct the Agent to give output in a JSON structured schema",
+                "display": true,
+                "id": "agentAgentflow_0-input-agentStructuredOutput-array",
+                "label": "JSON Structured Output",
+                "name": "agentStructuredOutput",
+                "optional": true,
+                "type": "array"
+              },
+              {
+                "acceptVariable": true,
+                "array": [
+                  {
+                    "label": "Key",
+                    "loadMethod": "listRuntimeStateKeys",
+                    "name": "key",
+                    "type": "asyncOptions"
+                  },
+                  {
+                    "acceptNodeOutputAsVariable": true,
+                    "acceptVariable": true,
+                    "label": "Value",
+                    "name": "value",
+                    "type": "string"
+                  }
+                ],
+                "description": "Update runtime state during the execution of the workflow",
+                "display": true,
+                "id": "agentAgentflow_0-input-agentUpdateState-array",
+                "label": "Update Flow State",
+                "name": "agentUpdateState",
+                "optional": true,
+                "type": "array"
+              }
+            ],
+            "inputs": {
+              "agentEnableMemory": true,
+              "agentKnowledgeDocumentStores": "",
+              "agentKnowledgeVSEmbeddings": "",
+              "agentMemoryMaxTokenLimit": "2000",
+              "agentMemoryType": "allMessages",
+              "agentMemoryWindowSize": "20",
+              "agentMessages": "",
+              "agentModel": "chatOpenAICustom",
+              "agentModelConfig": {
+                "FLOWISE_CREDENTIAL_ID": "9a1a62f1-4ef1-471f-80cf-3560bee2f25b",
+                "agentModel": "chatOpenAICustom",
+                "allowImageUploads": "",
+                "baseOptions": "",
+                "basepath": "",
+                "cache": "",
+                "frequencyPenalty": "",
+                "maxTokens": "",
+                "modelName": "",
+                "presencePenalty": "",
+                "streaming": true,
+                "temperature": 0.9,
+                "timeout": "",
+                "topP": ""
+              },
+              "agentReturnResponseAs": "userMessage",
+              "agentStructuredOutput": "",
+              "agentTools": "",
+              "agentToolsBuiltInAnthropic": "",
+              "agentToolsBuiltInGemini": "",
+              "agentToolsBuiltInOpenAI": "",
+              "agentUpdateState": "",
+              "agentUserMessage": ""
+            },
+            "label": "Agent 0",
+            "loadMethods": {},
+            "name": "agentAgentflow",
+            "outputAnchors": [
+              {
+                "id": "agentAgentflow_0-output-agentAgentflow",
+                "label": "Agent",
+                "name": "agentAgentflow"
+              }
+            ],
+            "outputs": {},
+            "selected": false,
+            "type": "Agent",
+            "version": 3.3
+          },
+          "dragging": false,
+          "height": 71,
+          "id": "agentAgentflow_0",
+          "position": {
+            "x": 262,
+            "y": 96.75
+          },
+          "positionAbsolute": {
+            "x": 262,
+            "y": 96.75
+          },
+          "selected": true,
+          "type": "agentFlow",
+          "width": 122
+        }
+      ],
+      "viewport": {
+        "x": 448.5,
+        "y": 169,
+        "zoom": 2
+      }
+    },
+    "name": "Test - Transformation team",
+    "type": "AGENTFLOW"
+  },
+  "meta": {
+    "credentials": [],
+    "format": 1,
+    "id": "1c3f433d-2911-4722-b9e0-58d97f383fe5",
+    "name": "Test - Transformation team",
+    "owner": "limber.garcia.vilchez@gmail.com",
+    "team": "transformation-team",
+    "type": "AGENTFLOW"
+  }
+}
