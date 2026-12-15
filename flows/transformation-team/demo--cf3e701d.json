@@ -1,0 +1,1110 @@
+{
+  "flow": {
+    "flowData": {
+      "edges": [
+        {
+          "id": "qdrant_0-qdrant_0-output-vectorStore-Qdrant|VectorStore-customRetriever_0-customRetriever_0-input-vectorStore-VectorStore",
+          "source": "qdrant_0",
+          "sourceHandle": "qdrant_0-output-vectorStore-Qdrant|VectorStore",
+          "target": "customRetriever_0",
+          "targetHandle": "customRetriever_0-input-vectorStore-VectorStore",
+          "type": "buttonedge"
+        },
+        {
+          "id": "customRetriever_0-customRetriever_0-output-retriever-CustomRetriever|BaseRetriever-retrieverTool_0-retrieverTool_0-input-retriever-BaseRetriever",
+          "source": "customRetriever_0",
+          "sourceHandle": "customRetriever_0-output-retriever-CustomRetriever|BaseRetriever",
+          "target": "retrieverTool_0",
+          "targetHandle": "retrieverTool_0-input-retriever-BaseRetriever",
+          "type": "buttonedge"
+        },
+        {
+          "id": "openAIEmbeddingsCustom_0-openAIEmbeddingsCustom_0-output-openAIEmbeddingsCustom-OpenAIEmbeddingsCustom|Embeddings-qdrant_0-qdrant_0-input-embeddings-Embeddings",
+          "source": "openAIEmbeddingsCustom_0",
+          "sourceHandle": "openAIEmbeddingsCustom_0-output-openAIEmbeddingsCustom-OpenAIEmbeddingsCustom|Embeddings",
+          "target": "qdrant_0",
+          "targetHandle": "qdrant_0-input-embeddings-Embeddings",
+          "type": "buttonedge"
+        },
+        {
+          "id": "retrieverTool_0-retrieverTool_0-output-retrieverTool-RetrieverTool|DynamicTool|Tool|StructuredTool|Runnable-toolAgent_0-toolAgent_0-input-tools-Tool",
+          "source": "retrieverTool_0",
+          "sourceHandle": "retrieverTool_0-output-retrieverTool-RetrieverTool|DynamicTool|Tool|StructuredTool|Runnable",
+          "target": "toolAgent_0",
+          "targetHandle": "toolAgent_0-input-tools-Tool",
+          "type": "buttonedge"
+        },
+        {
+          "id": "chatOpenAICustom_1-chatOpenAICustom_1-output-chatOpenAICustom-ChatOpenAI-Custom|BaseChatOpenAI|BaseChatModel|BaseLanguageModel|Runnable-toolAgent_0-toolAgent_0-input-model-BaseChatModel",
+          "source": "chatOpenAICustom_1",
+          "sourceHandle": "chatOpenAICustom_1-output-chatOpenAICustom-ChatOpenAI-Custom|BaseChatOpenAI|BaseChatModel|BaseLanguageModel|Runnable",
+          "target": "toolAgent_0",
+          "targetHandle": "toolAgent_0-input-model-BaseChatModel",
+          "type": "buttonedge"
+        },
+        {
+          "id": "bufferWindowMemory_0-bufferWindowMemory_0-output-bufferWindowMemory-BufferWindowMemory|BaseChatMemory|BaseMemory-toolAgent_0-toolAgent_0-input-memory-BaseChatMemory",
+          "source": "bufferWindowMemory_0",
+          "sourceHandle": "bufferWindowMemory_0-output-bufferWindowMemory-BufferWindowMemory|BaseChatMemory|BaseMemory",
+          "target": "toolAgent_0",
+          "targetHandle": "toolAgent_0-input-memory-BaseChatMemory",
+          "type": "buttonedge"
+        }
+      ],
+      "nodes": [
+        {
+          "data": {
+            "baseClasses": [
+              "AgentExecutor",
+              "BaseChain",
+              "Runnable"
+            ],
+            "category": "Agents",
+            "description": "Agent that uses Function Calling to pick the tools and args to call",
+            "filePath": "/Users/limber/Documents/09Holcim/Holcim AI Core/packages/server/node_modules/flowise-components/dist/nodes/agents/ToolAgent/ToolAgent.js",
+            "icon": "/Users/limber/Documents/09Holcim/Holcim AI Core/packages/server/node_modules/flowise-components/dist/nodes/agents/ToolAgent/toolAgent.png",
+            "id": "toolAgent_0",
+            "inputAnchors": [
+              {
+                "display": true,
+                "id": "toolAgent_0-input-tools-Tool",
+                "label": "Tools",
+                "list": true,
+                "name": "tools",
+                "type": "Tool"
+              },
+              {
+                "display": true,
+                "id": "toolAgent_0-input-memory-BaseChatMemory",
+                "label": "Memory",
+                "name": "memory",
+                "type": "BaseChatMemory"
+              },
+              {
+                "description": "Only compatible with models that are capable of function calling: ChatOpenAI, ChatMistral, ChatAnthropic, ChatGoogleGenerativeAI, ChatVertexAI, GroqChat",
+                "display": true,
+                "id": "toolAgent_0-input-model-BaseChatModel",
+                "label": "Tool Calling Chat Model",
+                "name": "model",
+                "type": "BaseChatModel"
+              },
+              {
+                "description": "Override existing prompt with Chat Prompt Template. Human Message must includes {input} variable",
+                "display": true,
+                "id": "toolAgent_0-input-chatPromptTemplate-ChatPromptTemplate",
+                "label": "Chat Prompt Template",
+                "name": "chatPromptTemplate",
+                "optional": true,
+                "type": "ChatPromptTemplate"
+              },
+              {
+                "description": "Detect text that could generate harmful output and prevent it from being sent to the language model",
+                "display": true,
+                "id": "toolAgent_0-input-inputModeration-Moderation",
+                "label": "Input Moderation",
+                "list": true,
+                "name": "inputModeration",
+                "optional": true,
+                "type": "Moderation"
+              }
+            ],
+            "inputParams": [
+              {
+                "additionalParams": true,
+                "default": "You are a helpful AI assistant.",
+                "description": "If Chat Prompt Template is provided, this will be ignored",
+                "display": true,
+                "id": "toolAgent_0-input-systemMessage-string",
+                "label": "System Message",
+                "name": "systemMessage",
+                "optional": true,
+                "rows": 4,
+                "type": "string"
+              },
+              {
+                "additionalParams": true,
+                "display": true,
+                "id": "toolAgent_0-input-maxIterations-number",
+                "label": "Max Iterations",
+                "name": "maxIterations",
+                "optional": true,
+                "type": "number"
+              },
+              {
+                "additionalParams": true,
+                "default": false,
+                "description": "Stream detailed intermediate steps during agent execution",
+                "display": true,
+                "id": "toolAgent_0-input-enableDetailedStreaming-boolean",
+                "label": "Enable Detailed Streaming",
+                "name": "enableDetailedStreaming",
+                "optional": true,
+                "type": "boolean"
+              }
+            ],
+            "inputs": {
+              "chatPromptTemplate": "",
+              "enableDetailedStreaming": "",
+              "inputModeration": "",
+              "maxIterations": "",
+              "memory": "{{bufferWindowMemory_0.data.instance}}",
+              "model": "{{chatOpenAICustom_1.data.instance}}",
+              "systemMessage": "Rsponde ocn la informion del usuario",
+              "tools": [
+                "{{retrieverTool_0.data.instance}}"
+              ]
+            },
+            "label": "Tool Agent",
+            "name": "toolAgent",
+            "outputAnchors": [
+              {
+                "description": "Agent that uses Function Calling to pick the tools and args to call",
+                "id": "toolAgent_0-output-toolAgent-AgentExecutor|BaseChain|Runnable",
+                "label": "AgentExecutor",
+                "name": "toolAgent",
+                "type": "AgentExecutor | BaseChain | Runnable"
+              }
+            ],
+            "outputs": {},
+            "selected": false,
+            "type": "AgentExecutor",
+            "version": 2
+          },
+          "dragging": false,
+          "height": 492,
+          "id": "toolAgent_0",
+          "position": {
+            "x": 1330.2091502948251,
+            "y": 380.62986233482934
+          },
+          "positionAbsolute": {
+            "x": 1330.2091502948251,
+            "y": 380.62986233482934
+          },
+          "selected": false,
+          "type": "customNode",
+          "width": 300
+        },
+        {
+          "data": {
+            "baseClasses": [
+              "Qdrant",
+              "VectorStoreRetriever",
+              "BaseRetriever"
+            ],
+            "category": "Vector Stores",
+            "credential": "",
+            "description": "Upsert embedded data and perform similarity search upon query using Qdrant, a scalable open source vector database written in Rust",
+            "filePath": "/Users/limber/Documents/09Holcim/Holcim AI Core/packages/server/node_modules/flowise-components/dist/nodes/vectorstores/Qdrant/Qdrant.js",
+            "icon": "/Users/limber/Documents/09Holcim/Holcim AI Core/packages/server/node_modules/flowise-components/dist/nodes/vectorstores/Qdrant/qdrant.png",
+            "id": "qdrant_0",
+            "inputAnchors": [
+              {
+                "display": true,
+                "id": "qdrant_0-input-document-Document",
+                "label": "Document",
+                "list": true,
+                "name": "document",
+                "optional": true,
+                "type": "Document"
+              },
+              {
+                "display": true,
+                "id": "qdrant_0-input-embeddings-Embeddings",
+                "label": "Embeddings",
+                "name": "embeddings",
+                "type": "Embeddings"
+              },
+              {
+                "description": "Keep track of the record to prevent duplication",
+                "display": true,
+                "id": "qdrant_0-input-recordManager-RecordManager",
+                "label": "Record Manager",
+                "name": "recordManager",
+                "optional": true,
+                "type": "RecordManager"
+              }
+            ],
+            "inputParams": [
+              {
+                "credentialNames": [
+                  "qdrantApi"
+                ],
+                "description": "Only needed when using Qdrant cloud hosted",
+                "display": true,
+                "id": "qdrant_0-input-credential-credential",
+                "label": "Connect Credential",
+                "name": "credential",
+                "optional": true,
+                "type": "credential"
+              },
+              {
+                "display": true,
+                "id": "qdrant_0-input-qdrantServerUrl-string",
+                "label": "Qdrant Server URL",
+                "name": "qdrantServerUrl",
+                "placeholder": "http://localhost:6333",
+                "type": "string"
+              },
+              {
+                "acceptVariable": true,
+                "display": true,
+                "id": "qdrant_0-input-qdrantCollection-string",
+                "label": "Qdrant Collection Name",
+                "name": "qdrantCollection",
+                "type": "string"
+              },
+              {
+                "additionalParams": true,
+                "description": "Allow file upload on the chat",
+                "display": true,
+                "hint": {
+                  "label": "How to use",
+                  "value": "\n**File Upload**\n\nThis allows file upload on the chat. Uploaded files will be upserted on the fly to the vector store.\n\n**Note:**\n- You can only turn on file upload for one vector store at a time.\n- At least one Document Loader node should be connected to the document input.\n- Document Loader should be file types like PDF, DOCX, TXT, etc.\n\n**How it works**\n- Uploaded files will have the metadata updated with the chatId.\n- This will allow the file to be associated with the chatId.\n- When querying, metadata will be filtered by chatId to retrieve files associated with the chatId.\n"
+                },
+                "id": "qdrant_0-input-fileUpload-boolean",
+                "label": "File Upload",
+                "name": "fileUpload",
+                "optional": true,
+                "type": "boolean"
+              },
+              {
+                "additionalParams": true,
+                "default": 1536,
+                "display": true,
+                "id": "qdrant_0-input-qdrantVectorDimension-number",
+                "label": "Vector Dimension",
+                "name": "qdrantVectorDimension",
+                "type": "number"
+              },
+              {
+                "additionalParams": true,
+                "default": "content",
+                "description": "The key for storing text. Default to `content`",
+                "display": true,
+                "id": "qdrant_0-input-contentPayloadKey-string",
+                "label": "Content Key",
+                "name": "contentPayloadKey",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "additionalParams": true,
+                "default": "metadata",
+                "description": "The key for storing metadata. Default to `metadata`",
+                "display": true,
+                "id": "qdrant_0-input-metadataPayloadKey-string",
+                "label": "Metadata Key",
+                "name": "metadataPayloadKey",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "additionalParams": true,
+                "description": "Upsert in batches of size N",
+                "display": true,
+                "id": "qdrant_0-input-batchSize-number",
+                "label": "Upsert Batch Size",
+                "name": "batchSize",
+                "optional": true,
+                "step": 1,
+                "type": "number"
+              },
+              {
+                "additionalParams": true,
+                "default": "Cosine",
+                "description": "Similarity measure used in Qdrant.",
+                "display": true,
+                "id": "qdrant_0-input-qdrantSimilarity-options",
+                "label": "Similarity",
+                "name": "qdrantSimilarity",
+                "options": [
+                  {
+                    "label": "Cosine",
+                    "name": "Cosine"
+                  },
+                  {
+                    "label": "Euclid",
+                    "name": "Euclid"
+                  },
+                  {
+                    "label": "Dot",
+                    "name": "Dot"
+                  }
+                ],
+                "type": "options"
+              },
+              {
+                "additionalParams": true,
+                "description": "Refer to <a target=\"_blank\" href=\"https://qdrant.tech/documentation/concepts/collections\">collection docs</a> for more reference",
+                "display": true,
+                "id": "qdrant_0-input-qdrantCollectionConfiguration-json",
+                "label": "Additional Collection Cofiguration",
+                "name": "qdrantCollectionConfiguration",
+                "optional": true,
+                "type": "json"
+              },
+              {
+                "additionalParams": true,
+                "description": "Number of top results to fetch. Default to 4",
+                "display": true,
+                "id": "qdrant_0-input-topK-number",
+                "label": "Top K",
+                "name": "topK",
+                "optional": true,
+                "placeholder": "4",
+                "type": "number"
+              },
+              {
+                "acceptVariable": true,
+                "additionalParams": true,
+                "description": "Only return points which satisfy the conditions",
+                "display": true,
+                "id": "qdrant_0-input-qdrantFilter-json",
+                "label": "Qdrant Search Filter",
+                "name": "qdrantFilter",
+                "optional": true,
+                "type": "json"
+              }
+            ],
+            "inputs": {
+              "batchSize": "",
+              "contentPayloadKey": "content",
+              "document": "",
+              "embeddings": "{{openAIEmbeddingsCustom_0.data.instance}}",
+              "fileUpload": "",
+              "metadataPayloadKey": "metadata",
+              "qdrantCollection": "polonia",
+              "qdrantCollectionConfiguration": "",
+              "qdrantFilter": "",
+              "qdrantServerUrl": "http://localhost:6333",
+              "qdrantSimilarity": "Cosine",
+              "qdrantVectorDimension": "1024",
+              "recordManager": "",
+              "topK": ""
+            },
+            "label": "Qdrant",
+            "name": "qdrant",
+            "outputAnchors": [
+              {
+                "default": "retriever",
+                "description": "",
+                "label": "Output",
+                "name": "output",
+                "options": [
+                  {
+                    "description": "",
+                    "id": "qdrant_0-output-retriever-Qdrant|VectorStoreRetriever|BaseRetriever",
+                    "label": "Qdrant Retriever",
+                    "name": "retriever",
+                    "type": "Qdrant | VectorStoreRetriever | BaseRetriever"
+                  },
+                  {
+                    "description": "",
+                    "id": "qdrant_0-output-vectorStore-Qdrant|VectorStore",
+                    "label": "Qdrant Vector Store",
+                    "name": "vectorStore",
+                    "type": "Qdrant | VectorStore"
+                  }
+                ],
+                "type": "options"
+              }
+            ],
+            "outputs": {
+              "output": "vectorStore"
+            },
+            "selected": false,
+            "type": "Qdrant",
+            "vectorStoreMethods": {},
+            "version": 5
+          },
+          "dragging": false,
+          "height": 712,
+          "id": "qdrant_0",
+          "position": {
+            "x": 126.87863313717077,
+            "y": 319.604087819568
+          },
+          "positionAbsolute": {
+            "x": 126.87863313717077,
+            "y": 319.604087819568
+          },
+          "selected": false,
+          "type": "customNode",
+          "width": 300
+        },
+        {
+          "data": {
+            "baseClasses": [
+              "CustomRetriever",
+              "BaseRetriever"
+            ],
+            "category": "Retrievers",
+            "description": "Return results based on predefined format",
+            "filePath": "/Users/limber/Documents/09Holcim/Holcim AI Core/packages/server/node_modules/flowise-components/dist/nodes/retrievers/CustomRetriever/CustomRetriever.js",
+            "icon": "/Users/limber/Documents/09Holcim/Holcim AI Core/packages/server/node_modules/flowise-components/dist/nodes/retrievers/CustomRetriever/customRetriever.svg",
+            "id": "customRetriever_0",
+            "inputAnchors": [
+              {
+                "display": true,
+                "id": "customRetriever_0-input-vectorStore-VectorStore",
+                "label": "Vector Store",
+                "name": "vectorStore",
+                "type": "VectorStore"
+              }
+            ],
+            "inputParams": [
+              {
+                "acceptVariable": true,
+                "description": "Query to retrieve documents from retriever. If not specified, user question will be used",
+                "display": true,
+                "id": "customRetriever_0-input-query-string",
+                "label": "Query",
+                "name": "query",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "default": "{{context}}\nSource: {{metadata.source}}",
+                "description": "Format to return the results in. Use {{context}} to insert the pageContent of the document and {{metadata.key}} to insert metadata values.",
+                "display": true,
+                "id": "customRetriever_0-input-resultFormat-string",
+                "label": "Result Format",
+                "name": "resultFormat",
+                "rows": 4,
+                "type": "string"
+              },
+              {
+                "additionalParams": true,
+                "description": "Number of top results to fetch. Default to vector store topK",
+                "display": true,
+                "id": "customRetriever_0-input-topK-number",
+                "label": "Top K",
+                "name": "topK",
+                "optional": true,
+                "placeholder": "4",
+                "type": "number"
+              }
+            ],
+            "inputs": {
+              "query": "",
+              "resultFormat": "Source: {{metadata. docname}}",
+              "topK": "",
+              "vectorStore": "{{qdrant_0.data.instance}}"
+            },
+            "label": "Custom Retriever",
+            "name": "customRetriever",
+            "outputAnchors": [
+              {
+                "default": "retriever",
+                "description": "",
+                "label": "Output",
+                "name": "output",
+                "options": [
+                  {
+                    "description": "",
+                    "id": "customRetriever_0-output-retriever-CustomRetriever|BaseRetriever",
+                    "label": "Custom Retriever",
+                    "name": "retriever",
+                    "type": "CustomRetriever | BaseRetriever"
+                  },
+                  {
+                    "description": "Array of document objects containing metadata and pageContent",
+                    "id": "customRetriever_0-output-document-Document|json",
+                    "label": "Document",
+                    "name": "document",
+                    "type": "Document | json"
+                  },
+                  {
+                    "description": "Concatenated string from pageContent of documents",
+                    "id": "customRetriever_0-output-text-string|json",
+                    "label": "Text",
+                    "name": "text",
+                    "type": "string | json"
+                  }
+                ],
+                "type": "options"
+              }
+            ],
+            "outputs": {
+              "output": "retriever"
+            },
+            "selected": false,
+            "type": "CustomRetriever",
+            "version": 1
+          },
+          "dragging": false,
+          "height": 593,
+          "id": "customRetriever_0",
+          "position": {
+            "x": 476.2522799304836,
+            "y": 338.59736585812095
+          },
+          "positionAbsolute": {
+            "x": 476.2522799304836,
+            "y": 338.59736585812095
+          },
+          "selected": true,
+          "type": "customNode",
+          "width": 300
+        },
+        {
+          "data": {
+            "baseClasses": [
+              "RetrieverTool",
+              "DynamicTool",
+              "Tool",
+              "StructuredTool",
+              "Runnable"
+            ],
+            "category": "Tools",
+            "description": "Use a retriever as allowed tool for agent",
+            "filePath": "/Users/limber/Documents/09Holcim/Holcim AI Core/packages/server/node_modules/flowise-components/dist/nodes/tools/RetrieverTool/RetrieverTool.js",
+            "icon": "/Users/limber/Documents/09Holcim/Holcim AI Core/packages/server/node_modules/flowise-components/dist/nodes/tools/RetrieverTool/retrievertool.svg",
+            "id": "retrieverTool_0",
+            "inputAnchors": [
+              {
+                "display": true,
+                "id": "retrieverTool_0-input-retriever-BaseRetriever",
+                "label": "Retriever",
+                "name": "retriever",
+                "type": "BaseRetriever"
+              }
+            ],
+            "inputParams": [
+              {
+                "display": true,
+                "id": "retrieverTool_0-input-name-string",
+                "label": "Retriever Name",
+                "name": "name",
+                "placeholder": "search_state_of_union",
+                "type": "string"
+              },
+              {
+                "description": "When should agent uses to retrieve documents",
+                "display": true,
+                "id": "retrieverTool_0-input-description-string",
+                "label": "Retriever Description",
+                "name": "description",
+                "placeholder": "Searches and returns documents regarding the state-of-the-union.",
+                "rows": 3,
+                "type": "string"
+              },
+              {
+                "display": true,
+                "id": "retrieverTool_0-input-returnSourceDocuments-boolean",
+                "label": "Return Source Documents",
+                "name": "returnSourceDocuments",
+                "optional": true,
+                "type": "boolean"
+              },
+              {
+                "additionalParams": true,
+                "description": "Optional. Format each retrieved document. Use {{context}} for the document content and {{metadata.key}} for a metadata value. Leave empty to return the content only.",
+                "display": true,
+                "id": "retrieverTool_0-input-resultFormat-string",
+                "label": "Result Format",
+                "name": "resultFormat",
+                "optional": true,
+                "placeholder": "{{context}}\nSource: {{metadata.source}}",
+                "rows": 4,
+                "type": "string"
+              },
+              {
+                "acceptVariable": true,
+                "additionalParams": true,
+                "description": "Add additional metadata filter on top of the existing filter from vector store",
+                "display": true,
+                "hint": {
+                  "label": "What can you filter?",
+                  "value": "Add additional filters to vector store. You can also filter with flow config, including the current \"state\":\n- `$flow.sessionId`\n- `$flow.chatId`\n- `$flow.chatflowId`\n- `$flow.input`\n- `$flow.state`\n"
+                },
+                "id": "retrieverTool_0-input-retrieverToolMetadataFilter-json",
+                "label": "Additional Metadata Filter",
+                "name": "retrieverToolMetadataFilter",
+                "optional": true,
+                "type": "json"
+              }
+            ],
+            "inputs": {
+              "description": "retona documentos ",
+              "name": "polonia",
+              "resultFormat": "",
+              "retriever": "{{customRetriever_0.data.instance}}",
+              "retrieverToolMetadataFilter": "",
+              "returnSourceDocuments": ""
+            },
+            "label": "Retriever Tool",
+            "name": "retrieverTool",
+            "outputAnchors": [
+              {
+                "description": "Use a retriever as allowed tool for agent",
+                "id": "retrieverTool_0-output-retrieverTool-RetrieverTool|DynamicTool|Tool|StructuredTool|Runnable",
+                "label": "RetrieverTool",
+                "name": "retrieverTool",
+                "type": "RetrieverTool | DynamicTool | Tool | StructuredTool | Runnable"
+              }
+            ],
+            "outputs": {},
+            "selected": false,
+            "type": "RetrieverTool",
+            "version": 3
+          },
+          "dragging": false,
+          "height": 662,
+          "id": "retrieverTool_0",
+          "position": {
+            "x": 798.8064504075388,
+            "y": 328.5700073800103
+          },
+          "positionAbsolute": {
+            "x": 798.8064504075388,
+            "y": 328.5700073800103
+          },
+          "selected": false,
+          "type": "customNode",
+          "width": 300
+        },
+        {
+          "data": {
+            "baseClasses": [
+              "ChatOpenAI-Custom",
+              "BaseChatOpenAI",
+              "BaseChatModel",
+              "BaseLanguageModel",
+              "Runnable"
+            ],
+            "category": "Chat Models",
+            "credential": "$credential:test_credential|openAIApi",
+            "description": "Custom/FineTuned model using OpenAI Chat compatible API",
+            "filePath": "/Users/limber/Documents/09Holcim/Holcim AI Core/packages/server/node_modules/flowise-components/dist/nodes/chatmodels/ChatOpenAICustom/ChatOpenAICustom.js",
+            "icon": "/Users/limber/Documents/09Holcim/Holcim AI Core/packages/server/node_modules/flowise-components/dist/nodes/chatmodels/ChatOpenAICustom/openai.svg",
+            "id": "chatOpenAICustom_1",
+            "inputAnchors": [
+              {
+                "display": true,
+                "id": "chatOpenAICustom_1-input-cache-BaseCache",
+                "label": "Cache",
+                "name": "cache",
+                "optional": true,
+                "type": "BaseCache"
+              }
+            ],
+            "inputParams": [
+              {
+                "credentialNames": [
+                  "openAIApi"
+                ],
+                "display": true,
+                "id": "chatOpenAICustom_1-input-credential-credential",
+                "label": "Connect Credential",
+                "name": "credential",
+                "optional": true,
+                "type": "credential"
+              },
+              {
+                "display": true,
+                "id": "chatOpenAICustom_1-input-modelName-string",
+                "label": "Model Name",
+                "name": "modelName",
+                "placeholder": "ft:gpt-3.5-turbo:my-org:custom_suffix:id",
+                "type": "string"
+              },
+              {
+                "default": 0.9,
+                "display": true,
+                "id": "chatOpenAICustom_1-input-temperature-number",
+                "label": "Temperature",
+                "name": "temperature",
+                "optional": true,
+                "step": 0.1,
+                "type": "number"
+              },
+              {
+                "additionalParams": true,
+                "default": true,
+                "display": true,
+                "id": "chatOpenAICustom_1-input-streaming-boolean",
+                "label": "Streaming",
+                "name": "streaming",
+                "optional": true,
+                "type": "boolean"
+              },
+              {
+                "default": false,
+                "description": "Allow image input. Refer to the <a href=\"https://docs.flowiseai.com/using-flowise/uploads#image\" target=\"_blank\">docs</a> for more details.",
+                "display": true,
+                "id": "chatOpenAICustom_1-input-allowImageUploads-boolean",
+                "label": "Allow Image Uploads",
+                "name": "allowImageUploads",
+                "optional": true,
+                "type": "boolean"
+              },
+              {
+                "additionalParams": true,
+                "display": true,
+                "id": "chatOpenAICustom_1-input-maxTokens-number",
+                "label": "Max Tokens",
+                "name": "maxTokens",
+                "optional": true,
+                "step": 1,
+                "type": "number"
+              },
+              {
+                "additionalParams": true,
+                "display": true,
+                "id": "chatOpenAICustom_1-input-topP-number",
+                "label": "Top Probability",
+                "name": "topP",
+                "optional": true,
+                "step": 0.1,
+                "type": "number"
+              },
+              {
+                "additionalParams": true,
+                "display": true,
+                "id": "chatOpenAICustom_1-input-frequencyPenalty-number",
+                "label": "Frequency Penalty",
+                "name": "frequencyPenalty",
+                "optional": true,
+                "step": 0.1,
+                "type": "number"
+              },
+              {
+                "additionalParams": true,
+                "display": true,
+                "id": "chatOpenAICustom_1-input-presencePenalty-number",
+                "label": "Presence Penalty",
+                "name": "presencePenalty",
+                "optional": true,
+                "step": 0.1,
+                "type": "number"
+              },
+              {
+                "additionalParams": true,
+                "display": true,
+                "id": "chatOpenAICustom_1-input-timeout-number",
+                "label": "Timeout",
+                "name": "timeout",
+                "optional": true,
+                "step": 1,
+                "type": "number"
+              },
+              {
+                "additionalParams": true,
+                "description": "Override the default base URL for the API, e.g., \"https://api.example.com/v2/",
+                "display": true,
+                "id": "chatOpenAICustom_1-input-basepath-string",
+                "label": "Base Path",
+                "name": "basepath",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "additionalParams": true,
+                "description": "Default headers to include with every request to the API.",
+                "display": true,
+                "id": "chatOpenAICustom_1-input-baseOptions-json",
+                "label": "Base Options",
+                "name": "baseOptions",
+                "optional": true,
+                "type": "json"
+              }
+            ],
+            "inputs": {
+              "allowImageUploads": "",
+              "baseOptions": "",
+              "basepath": "https://truefoundry.dev.holcim.digital/api/llm",
+              "cache": "",
+              "frequencyPenalty": "",
+              "maxTokens": "",
+              "modelName": "aws-bedrock-eu/eu-anthropic-claude-sonnet-4-6",
+              "presencePenalty": "",
+              "streaming": true,
+              "temperature": "0.1",
+              "timeout": "",
+              "topP": ""
+            },
+            "label": "OpenAI Custom Model",
+            "name": "chatOpenAICustom",
+            "outputAnchors": [
+              {
+                "description": "Custom/FineTuned model using OpenAI Chat compatible API",
+                "id": "chatOpenAICustom_1-output-chatOpenAICustom-ChatOpenAI-Custom|BaseChatOpenAI|BaseChatModel|BaseLanguageModel|Runnable",
+                "label": "ChatOpenAI-Custom",
+                "name": "chatOpenAICustom",
+                "type": "ChatOpenAI-Custom | BaseChatOpenAI | BaseChatModel | BaseLanguageModel | Runnable"
+              }
+            ],
+            "outputs": {},
+            "selected": false,
+            "type": "ChatOpenAI-Custom",
+            "version": 4.1
+          },
+          "dragging": false,
+          "height": 679,
+          "id": "chatOpenAICustom_1",
+          "position": {
+            "x": 844.0782630524623,
+            "y": 1015.8369897321106
+          },
+          "positionAbsolute": {
+            "x": 844.0782630524623,
+            "y": 1015.8369897321106
+          },
+          "selected": false,
+          "type": "customNode",
+          "width": 300
+        },
+        {
+          "data": {
+            "baseClasses": [
+              "OpenAIEmbeddingsCustom",
+              "Embeddings"
+            ],
+            "category": "Embeddings",
+            "credential": "$credential:test_credential|openAIApi",
+            "description": "OpenAI API to generate embeddings for a given text",
+            "filePath": "/Users/limber/Documents/09Holcim/Holcim AI Core/packages/server/node_modules/flowise-components/dist/nodes/embeddings/OpenAIEmbeddingCustom/OpenAIEmbeddingCustom.js",
+            "icon": "/Users/limber/Documents/09Holcim/Holcim AI Core/packages/server/node_modules/flowise-components/dist/nodes/embeddings/OpenAIEmbeddingCustom/openai.svg",
+            "id": "openAIEmbeddingsCustom_0",
+            "inputAnchors": [],
+            "inputParams": [
+              {
+                "credentialNames": [
+                  "openAIApi"
+                ],
+                "display": true,
+                "id": "openAIEmbeddingsCustom_0-input-credential-credential",
+                "label": "Connect Credential",
+                "name": "credential",
+                "type": "credential"
+              },
+              {
+                "additionalParams": true,
+                "display": true,
+                "id": "openAIEmbeddingsCustom_0-input-stripNewLines-boolean",
+                "label": "Strip New Lines",
+                "name": "stripNewLines",
+                "optional": true,
+                "type": "boolean"
+              },
+              {
+                "additionalParams": true,
+                "display": true,
+                "id": "openAIEmbeddingsCustom_0-input-batchSize-number",
+                "label": "Batch Size",
+                "name": "batchSize",
+                "optional": true,
+                "type": "number"
+              },
+              {
+                "additionalParams": true,
+                "display": true,
+                "id": "openAIEmbeddingsCustom_0-input-timeout-number",
+                "label": "Timeout",
+                "name": "timeout",
+                "optional": true,
+                "type": "number"
+              },
+              {
+                "additionalParams": true,
+                "description": "Override the default base URL for the API, e.g., \"https://api.example.com/v2/",
+                "display": true,
+                "id": "openAIEmbeddingsCustom_0-input-basepath-string",
+                "label": "Base Path",
+                "name": "basepath",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "additionalParams": true,
+                "description": "Default headers to include with every request to the API.",
+                "display": true,
+                "id": "openAIEmbeddingsCustom_0-input-baseOptions-json",
+                "label": "Base Options",
+                "name": "baseOptions",
+                "optional": true,
+                "type": "json"
+              },
+              {
+                "display": true,
+                "id": "openAIEmbeddingsCustom_0-input-modelName-string",
+                "label": "Model Name",
+                "name": "modelName",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "additionalParams": true,
+                "display": true,
+                "id": "openAIEmbeddingsCustom_0-input-dimensions-number",
+                "label": "Dimensions",
+                "name": "dimensions",
+                "optional": true,
+                "type": "number"
+              },
+              {
+                "additionalParams": true,
+                "display": true,
+                "id": "openAIEmbeddingsCustom_0-input-encodingFormat-options",
+                "label": "Encoding Format",
+                "name": "encodingFormat",
+                "optional": true,
+                "options": [
+                  {
+                    "label": "float",
+                    "name": "float"
+                  },
+                  {
+                    "label": "base64",
+                    "name": "base64"
+                  }
+                ],
+                "type": "options"
+              }
+            ],
+            "inputs": {
+              "baseOptions": "",
+              "basepath": "https://truefoundry.dev.holcim.digital/api/llm",
+              "batchSize": "1",
+              "dimensions": "1024",
+              "encodingFormat": "",
+              "modelName": "aws-bedrock-eu/amazon-titan-embed-text-v2-0",
+              "stripNewLines": "",
+              "timeout": ""
+            },
+            "label": "OpenAI Custom Embedding",
+            "name": "openAIEmbeddingsCustom",
+            "outputAnchors": [
+              {
+                "description": "OpenAI API to generate embeddings for a given text",
+                "id": "openAIEmbeddingsCustom_0-output-openAIEmbeddingsCustom-OpenAIEmbeddingsCustom|Embeddings",
+                "label": "OpenAIEmbeddingsCustom",
+                "name": "openAIEmbeddingsCustom",
+                "type": "OpenAIEmbeddingsCustom | Embeddings"
+              }
+            ],
+            "outputs": {},
+            "selected": false,
+            "type": "OpenAIEmbeddingsCustom",
+            "version": 3
+          },
+          "dragging": false,
+          "height": 433,
+          "id": "openAIEmbeddingsCustom_0",
+          "position": {
+            "x": -214.25850094648834,
+            "y": 320.7071137608076
+          },
+          "positionAbsolute": {
+            "x": -214.25850094648834,
+            "y": 320.7071137608076
+          },
+          "selected": false,
+          "type": "customNode",
+          "width": 300
+        },
+        {
+          "data": {
+            "baseClasses": [
+              "BufferWindowMemory",
+              "BaseChatMemory",
+              "BaseMemory"
+            ],
+            "category": "Memory",
+            "description": "Uses a window of size k to surface the last k back-and-forth to use as memory",
+            "filePath": "/Users/limber/Documents/09Holcim/Holcim AI Core/packages/server/node_modules/flowise-components/dist/nodes/memory/BufferWindowMemory/BufferWindowMemory.js",
+            "icon": "/Users/limber/Documents/09Holcim/Holcim AI Core/packages/server/node_modules/flowise-components/dist/nodes/memory/BufferWindowMemory/memory.svg",
+            "id": "bufferWindowMemory_0",
+            "inputAnchors": [],
+            "inputParams": [
+              {
+                "default": "4",
+                "description": "Window of size k to surface the last k back-and-forth to use as memory.",
+                "display": true,
+                "id": "bufferWindowMemory_0-input-k-number",
+                "label": "Size",
+                "name": "k",
+                "type": "number"
+              },
+              {
+                "additionalParams": true,
+                "default": "",
+                "description": "If not specified, a random id will be used. Learn <a target=\"_blank\" href=\"https://docs.flowiseai.com/memory#ui-and-embedded-chat\">more</a>",
+                "display": true,
+                "id": "bufferWindowMemory_0-input-sessionId-string",
+                "label": "Session Id",
+                "name": "sessionId",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "additionalParams": true,
+                "default": "chat_history",
+                "display": true,
+                "id": "bufferWindowMemory_0-input-memoryKey-string",
+                "label": "Memory Key",
+                "name": "memoryKey",
+                "type": "string"
+              }
+            ],
+            "inputs": {
+              "k": "4",
+              "memoryKey": "chat_history",
+              "sessionId": ""
+            },
+            "label": "Buffer Window Memory",
+            "name": "bufferWindowMemory",
+            "outputAnchors": [
+              {
+                "description": "Uses a window of size k to surface the last k back-and-forth to use as memory",
+                "id": "bufferWindowMemory_0-output-bufferWindowMemory-BufferWindowMemory|BaseChatMemory|BaseMemory",
+                "label": "BufferWindowMemory",
+                "name": "bufferWindowMemory",
+                "type": "BufferWindowMemory | BaseChatMemory | BaseMemory"
+              }
+            ],
+            "outputs": {},
+            "selected": false,
+            "type": "BufferWindowMemory",
+            "version": 2
+          },
+          "height": 337,
+          "id": "bufferWindowMemory_0",
+          "position": {
+            "x": 1268.132251268837,
+            "y": 1048.28196336155
+          },
+          "positionAbsolute": {
+            "x": 1268.132251268837,
+            "y": 1048.28196336155
+          },
+          "type": "customNode",
+          "width": 300
+        }
+      ],
+      "viewport": {
+        "x": 109.70443576711614,
+        "y": -105.91612279858725,
+        "zoom": 0.5293576940111847
+      }
+    },
+    "name": "Demo",
+    "type": "CHATFLOW"
+  },
+  "meta": {
+    "credentials": [
+      {
+        "name": "test_credential",
+        "type": "openAIApi"
+      }
+    ],
+    "format": 1,
+    "id": "cf3e701d-45b5-47f7-9400-e95dce024103",
+    "name": "Demo",
+    "owner": "limber.garcia.vilchez@gmail.com",
+    "team": "transformation-team",
+    "type": "CHATFLOW"
+  }
+}
